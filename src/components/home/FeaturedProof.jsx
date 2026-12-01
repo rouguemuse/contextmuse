@@ -51,12 +51,12 @@ export default function FeaturedProof() {
                 </div>
               </div>
 
-              {/* Genuine Screenshot Display (crops baked-in outer frame & browser bar so only the dark Wolf Ridge viewport fills the chrome) */}
+              {/* Genuine Improved Wolf Ridge Screenshot Display */}
               <div className="relative bg-[#111314] overflow-hidden">
                 <img
-                  src="/assets/images/lonewolf-screenshot.webp"
+                  src="/assets/captures/wolfridge-live.jpg"
                   alt="Wolf Ridge Dumpsters production website interface screenshot"
-                  className="w-[106.2%] max-w-none -ml-[3.1%] -mt-[5.15%] -mb-[2.4%] h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                   loading="eager"
                 />
               </div>

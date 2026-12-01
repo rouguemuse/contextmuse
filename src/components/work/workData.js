@@ -16,7 +16,14 @@ export const WORK_MEDIA_PROFILES = {
     provenance: 'wolfridgedumpsters.com',
     caption: 'Wolf Ridge Dumpsters — DFW Roll-Off Sizing, Pricing & 48-City Dispatch Intake',
     cropClass: 'w-full h-full object-contain object-top block',
-    naturalResolution: '1122×882',
+    naturalResolution: '1448×1086',
+  },
+  '/assets/captures/lonewolf-platform-spread.png': {
+    figLabel: '02 / PLATFORM & MOBILE SYSTEM',
+    provenance: 'wolfridgedumpsters.com',
+    caption: 'Desktop & Mobile Responsive Architecture — 48 DFW Hubs & Admin Studio',
+    cropClass: 'w-full h-full object-contain object-top block',
+    naturalResolution: '1448×1086',
   },
   '/assets/images/lonewolf-screenshot.webp': {
     figLabel: '01 / PRODUCTION WEB PLATFORM',
