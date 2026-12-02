@@ -51,7 +51,7 @@ export const SPA_ROUTE_SEO = {
   '/': {
     path: '/',
     outputFile: 'index.html',
-    title: 'Context & Muse · Applied Systems, Quote Engines & Custom Software',
+    title: 'Context & Muse · Websites, Quote Systems & Custom Software',
     description:
       'Context & Muse — Independent design and development by Jayme Volstad in Austin, TX. Custom websites, quote & lead systems, digital products, and operational software.',
     canonical: 'https://www.contextmuse.com/',
@@ -67,7 +67,7 @@ export const SPA_ROUTE_SEO = {
   '/work/': {
     path: '/work/',
     outputFile: 'work/index.html',
-    title: 'The Work · Client Builds, Products & Case Study Library | Context & Muse',
+    title: 'Selected Work · Client Builds & Systems | Context & Muse',
     description:
       'Production websites, quoting engines, operational software, and digital products designed and built end-to-end by Context & Muse.',
     canonical: 'https://www.contextmuse.com/work/',
@@ -96,7 +96,7 @@ export const SPA_ROUTE_SEO = {
   '/build/': {
     path: '/build/',
     outputFile: 'build/index.html',
-    title: 'Custom Build · Commission a Tailored Website, Tool or Software Project | Context & Muse',
+    title: 'Custom Build · Websites & Custom Tools | Context & Muse',
     description:
       'Have something designed or built specifically for your needs. Describe your project in plain language or sketch ideas on the optional interactive whiteboard.',
     canonical: 'https://www.contextmuse.com/build/',
@@ -124,7 +124,7 @@ export const SPA_ROUTE_SEO = {
   '/blueprints/': {
     path: '/blueprints/',
     outputFile: 'blueprints/index.html',
-    title: 'Blueprints · Ready-Made Websites, Figma Systems & Creative Tools | Context & Muse',
+    title: 'Blueprints · Ready-Made Sites & Systems | Context & Muse',
     description:
       'Explore Context & Muse Blueprints — ready-made website templates, browser Studios, 5-board Figma design systems, and reusable creative tools. Buy once, own the code forever.',
     canonical: 'https://www.contextmuse.com/blueprints/',
@@ -152,7 +152,7 @@ export const SPA_ROUTE_SEO = {
   '/lab/': {
     path: '/lab/',
     outputFile: 'lab/index.html',
-    title: 'The Lab · Original Products, Interactive Instruments & R&D | Context & Muse',
+    title: 'The Lab · Original Software & R&D Tools | Context & Muse',
     description:
       'Original software products, interactive diagnostic utilities, and empirical design-systems research from Context & Muse.',
     canonical: 'https://www.contextmuse.com/lab/',
@@ -180,7 +180,7 @@ export const SPA_ROUTE_SEO = {
   '/lab/design-intelligence/': {
     path: '/lab/design-intelligence/',
     outputFile: 'lab/design-intelligence/index.html',
-    title: 'Design Intelligence · From Visual Reference to Measurable Design Decisions | Context & Muse',
+    title: 'Design Intelligence · UI Token Systems | Context & Muse',
     description:
       'Design is not a collection of preferences. It is a system of relationships. CSSOM and DOM token extraction across Plaidis / Locomotive, Linear, and Stripe on an 85-node specimen.',
     canonical: 'https://www.contextmuse.com/lab/design-intelligence/',
@@ -215,7 +215,7 @@ export const SPA_ROUTE_SEO = {
   '/design-intelligence/': {
     path: '/design-intelligence/',
     outputFile: 'design-intelligence/index.html',
-    title: 'Design Intelligence · From Visual Reference to Measurable Design Decisions | Context & Muse',
+    title: 'Design Intelligence · UI Token Systems | Context & Muse',
     description:
       'Design is not a collection of preferences. It is a system of relationships. CSSOM and DOM token extraction across Plaidis / Locomotive, Linear, and Stripe on an 85-node specimen.',
     canonical: 'https://www.contextmuse.com/lab/design-intelligence/',
@@ -250,7 +250,7 @@ export const SPA_ROUTE_SEO = {
   '/method/': {
     path: '/method/',
     outputFile: 'method/index.html',
-    title: 'The Method · Process, Capabilities & Transparent Pricing | Context & Muse',
+    title: 'The Method · Process, Scope & Pricing | Context & Muse',
     description:
       'How Context & Muse takes a project from operational diagnosis through visual design, full-stack engineering, and launch—with clear scope and pricing.',
     canonical: 'https://www.contextmuse.com/method/',
@@ -278,7 +278,7 @@ export const SPA_ROUTE_SEO = {
   '/prompt-pack/': {
     path: '/prompt-pack/',
     outputFile: 'prompt-pack/index.html',
-    title: '12-Stage SEO, Conversion & Claude Quality Auditor Prompt Pack ($39) | Context & Muse',
+    title: '12-Stage SEO & Claude Audit Prompt Pack | Context & Muse',
     description:
       '12-stage Audit-to-Action SEO & Conversion prompt architecture + 10-Section Cold Website Perception Audit + Installable Claude Deliverable Quality Auditor Skill (E1–E4 Rubric & P0–P3 Gate).',
     canonical: 'https://www.contextmuse.com/prompt-pack/',
