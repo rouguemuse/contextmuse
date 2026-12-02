@@ -1,0 +1,70 @@
+name: Site Health, SEO & Live Uptime Guard
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+    branches: [main]
+  schedule:
+    # Runs every Monday at 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-and-asset-health:
+    name: SEO Titles, Sitemap Parity & Asset Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run SEO, Indexability & Visual Asset Health Check
+        run: node scripts/verify-seo-health.mjs
+
+  live-production-smoke:
+    name: Live Production HTTP & Redirect Smoke Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Verify Core Routes Return HTTP 200 on www.contextmuse.com
+        run: |
+          ROUTES=(
+            "/"
+            "/work/"
+            "/build/"
+            "/blueprints/"
+            "/prompt-pack/"
+            "/lab/"
+            "/lab/design-intelligence/"
+            "/method/"
+            "/about/"
+            "/services/quote-lead-systems/"
+            "/work/lone-wolf-dumpsters/"
+            "/sitemap.xml"
+            "/robots.txt"
+          )
+          for route in "${ROUTES[@]}"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.contextmuse.com${route}")
+            echo "GET ${route} -> HTTP ${code}"
+            if [ "$code" != "200" ]; then
+              echo "FAIL: https://www.contextmuse.com${route} returned HTTP ${code}"
+              exit 1
+            fi
+          done
+
+      - name: Verify /design-intelligence/ Permanently Redirects to /lab/design-intelligence/
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.contextmuse.com/design-intelligence/")
+          echo "GET /design-intelligence/ -> HTTP ${code}"
+          if [ "$code" != "301" ] && [ "$code" != "308" ]; then
+            echo "FAIL: Expected 301/308 redirect for /design-intelligence/, got ${code}"
+            exit 1
+          fi
