@@ -1162,6 +1162,102 @@ export default function Blueprints() {
         </section>
 
         {/* ===================================================================
+            EDITION #002 — COMMERCIAL SIZING, TERRITORY & INSTANT QUOTE ENGINE
+            Shows non-brutalist B2B & local fleet range alongside Atelier.
+           =================================================================== */}
+        <section
+          id="movement-commercial-edition"
+          className="scroll-mt-16 border-b-[2px] border-[#141817] bg-[#EAE3D5] px-4 py-16 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-[1400px]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b-[2px] border-[#141817] pb-4 mb-10 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <div className="flex items-center gap-3">
+                <span className="inline-block h-2.5 w-2.5 bg-[#123F38]" />
+                <span className="font-bold text-[#123F38]">
+                  EDITION #002 // NON-BRUTALIST COMMERCIAL FLEET &amp; QUOTE ENGINE
+                </span>
+              </div>
+              <span className="font-bold text-[#141817]">
+                4 DE-BRANDED INDUSTRY PRESETS · ZERO CLIENT LOCK-IN · $149
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <div className="inline-block bg-[#141817] px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#E5E750]">
+                  FIELD, FLEET &amp; LOCAL SERVICE ARCHITECTURE
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-black uppercase leading-[0.95] text-[#141817]">
+                  COMMERCIAL SIZING, TERRITORY &amp; INSTANT QUOTE TEMPLATE
+                </h2>
+                <p className="font-sans text-sm sm:text-base text-[#141817]/85 leading-relaxed">
+                  Built for operators who don&apos;t want an editorial brutalist aesthetic. Ships completely de-branded with 4 switchable industry presets (<strong>Apex Roll-Off &amp; Hauling</strong>, <strong>MetroVault Portable Storage Pods</strong>, <strong>Summit Event &amp; Tent Ops</strong>, and <strong>Gridline Commercial HVAC</strong>), an interactive regional zone radar map, automated safety/load guardrails, and a live itemized JSON quote ledger.
+                </p>
+
+                <div className="border-[2px] border-[#141817] bg-[#FAF8F3] p-5 space-y-2.5 font-mono text-xs">
+                  <div className="flex items-baseline justify-between border-b border-[#141817]/20 pb-3">
+                    <span className="font-bold text-[#123F38]">PORTABLE COMMERCIAL LICENSE</span>
+                    <span className="font-display text-3xl font-black text-[#141817]">$149</span>
+                  </div>
+                  <div className="pt-1 space-y-1.5 text-[#141817]/90">
+                    <div>• 4 de-branded commercial presets + live theme switcher</div>
+                    <div>• Parametric 3-tier sizing, duration &amp; load safety guardrails</div>
+                    <div>• Interactive regional corridor map + zone surcharge engine</div>
+                    <div>• Structured JSON dispatch payload ready for CRM/webhooks</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href="/blueprints-demos/commercial-quote-engine-template.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border-[2px] border-[#141817] bg-[#FAF8F3] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#141817] shadow-[4px_4px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750] transition-colors"
+                  >
+                    <span>Launch Interactive 4-Preset Demo</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://buy.stripe.com/4gMbJ077v5m2bwz05nebu08"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 border-[2px] border-[#141817] bg-[#E5E750] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#141817] shadow-[4px_4px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750] transition-colors"
+                  >
+                    <span>Acquire Commercial Engine — $149</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="border-[2px] border-[#141817] bg-[#07090D] shadow-[6px_6px_0_#141817] overflow-hidden">
+                  <div className="border-b border-white/15 px-3.5 py-2 font-mono text-[10px] font-bold uppercase text-[#E5E750]">
+                    PRESET 01 // APEX ROLL-OFF &amp; HAULING
+                  </div>
+                  <img
+                    src="/assets/captures/blueprints/commercial-engine/apex-rolloff.png"
+                    alt="Apex Roll-Off and Hauling de-branded commercial quote template"
+                    className="w-full h-auto block"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="border-[2px] border-[#141817] bg-[#061012] shadow-[6px_6px_0_#123F38] overflow-hidden">
+                  <div className="border-b border-white/15 px-3.5 py-2 font-mono text-[10px] font-bold uppercase text-[#14B8A6]">
+                    PRESET 02 // METROVAULT STORAGE PODS
+                  </div>
+                  <img
+                    src="/assets/captures/blueprints/commercial-engine/metrovault-pods.png"
+                    alt="MetroVault Portable Storage Pods de-branded commercial quote template"
+                    className="w-full h-auto block"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
             MOVEMENT III — SECONDARY FEATURE: THE DESIGN SYSTEM
             Dramatic rhythm contrast: Full-bleed Deep Charcoal/Ink (#141817)
             split composition showcasing the actual 5 Figma boards & 23 SVGs.

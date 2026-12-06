@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edition 02 // Commercial Sizing, Territory &amp; Instant Quote Template | Context &amp; Muse Blueprints</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #07090D;
+      --bg-panel: #0E131B;
+      --bg-card: #141B26;
+      --bg-elevated: #1A2332;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent: #E11D48;
+      --accent-hover: #BE123C;
+      --accent-soft: rgba(225, 29, 72, 0.15);
+      --accent-glow: rgba(225, 29, 72, 0.28);
+      --studio-acid: #E5E750;
+      --studio-forest: #123F38;
+      --safe: #10B981;
+      --warn: #F59E0B;
+      --hazard: #EF4444;
+      --font-display: 'Oswald', sans-serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    body[data-preset="apex"] {
+      --bg-canvas: #07090D;
+      --bg-panel: #0E1218;
+      --bg-card: #151B24;
+      --bg-elevated: #1B232F;
+      --accent: #DC2626;
+      --accent-hover: #B91C1C;
+      --accent-soft: rgba(220, 38, 38, 0.14);
+      --accent-glow: rgba(220, 38, 38, 0.26);
+    }
+
+    body[data-preset="metrovault"] {
+      --bg-canvas: #061012;
+      --bg-panel: #0B191C;
+      --bg-card: #112428;
+      --bg-elevated: #163036;
+      --accent: #14B8A6;
+      --accent-hover: #0D9488;
+      --accent-soft: rgba(20, 184, 166, 0.15);
+      --accent-glow: rgba(20, 184, 166, 0.26);
+    }
+
+    body[data-preset="summit"] {
+      --bg-canvas: #090A0C;
+      --bg-panel: #121417;
+      --bg-card: #191D22;
+      --bg-elevated: #22272E;
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --accent-glow: rgba(245, 158, 11, 0.28);
+    }
+
+    body[data-preset="gridline"] {
+      --bg-canvas: #080E12;
+      --bg-panel: #0E171D;
+      --bg-card: #14222B;
+      --bg-elevated: #1B2D39;
+      --accent: #38BDF8;
+      --accent-hover: #0284C7;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.25s ease;
+    }
+
+    /* =========================================================================
+       TOP STUDIO PRESET CONTROL BAR (BLUEPRINTS EDITION SWITCHER)
+       ========================================================================= */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #0D100F;
+      border-bottom: 2px solid #262C2A;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      font: 700 11px var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F2ECE1;
+      max-width: 100%;
+    }
+    .four-sq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #F2ECE1;
+      flex-shrink: 0;
+    }
+    .studio-badge {
+      background: var(--studio-forest);
+      color: var(--studio-acid);
+      padding: 3px 8px;
+      font: 700 10px var(--font-mono);
+      letter-spacing: 0.08em;
+      max-width: 100%;
+    }
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 100%;
+    }
+    .preset-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #171C1B;
+      color: #D1D5DB;
+      padding: 6px 11px;
+      font: 700 10.5px var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07090D;
+      font-weight: 800;
+    }
+    body[data-preset="apex"] .preset-btn.active { color: #FFFFFF; }
+
+    /* =========================================================================
+       CLIENT BRAND HEADER (DE-BRANDED CONFIGURABLE OPERATOR HEADER)
+       ========================================================================= */
+    .site-nav {
+      background: rgba(7, 9, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .logo-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+    .logo-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a.active-link {
+      color: #FFFFFF;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-phone {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .btn-cta-sm {
+      background: var(--accent);
+      color: #07090D;
+      border: none;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    body[data-preset="apex"] .btn-cta-sm { color: #FFFFFF; }
+
+    /* =========================================================================
+       HERO SECTION — IMPROVED FULL-BLEED INDUSTRIAL ARCHITECTURE (NO COLLAGE BAR)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 80% at 78% 42%, var(--accent-glow), transparent 65%),
+        radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.04), transparent 50%),
+        var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 56px 24px 0;
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 48px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.4vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.94;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .hero-title .line-accent {
+      color: var(--accent);
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 16.5px;
+      color: #CBD5E1;
+      max-width: 54ch;
+      line-height: 1.6;
+    }
+    .rating-pill {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 27, 38, 0.85);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .stars { color: #FACC15; letter-spacing: 1px; }
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-btn-primary {
+      background: var(--accent);
+      color: #07090D;
+      padding: 15px 26px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 12px 32px -6px var(--accent-glow);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    body[data-preset="apex"] .hero-btn-primary { color: #FFFFFF; }
+    .hero-btn-primary:hover { transform: translateY(-2px); background: var(--accent-hover); }
+    .hero-btn-primary small {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      opacity: 0.88;
+    }
+    .hero-btn-sec {
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 27, 38, 0.88);
+      color: #FFFFFF;
+      padding: 15px 24px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-btn-sec small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Right Hero Visual Stage: Unbranded Vector Technical Blueprint Card */
+    .blueprint-stage {
+      background: linear-gradient(155deg, rgba(20, 27, 38, 0.94), rgba(11, 15, 22, 0.98));
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.75);
+    }
+    .stage-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .stage-svg-wrap {
+      background: #06090D;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 16px;
+      position: relative;
+    }
+    .stage-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stage-spec-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+    .stage-spec-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .stage-spec-v {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin-top: 2px;
+    }
+
+    /* Bottom Hero SLA Strip */
+    .sla-strip {
+      border-top: 1px solid var(--border-subtle);
+      padding: 22px 0 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .sla-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .sla-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sla-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sla-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       BAND 02: REGIONAL TERRITORY COVERAGE MAP & QUICK TIER SELECTOR
+       ========================================================================= */
+    .territory-band {
+      background: #0A0D12;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 46px 24px;
+    }
+    .band-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .territory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .territory-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+      margin: 8px 0 12px;
+    }
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .zone-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .zone-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .map-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quick-sizes-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .quick-sizes-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .quick-tier-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .quick-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 10px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .quick-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .quick-cta {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #07090D;
+      text-align: center;
+      padding: 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    body[data-preset="apex"] .quick-cta { color: #FFFFFF; }
+
+    /* =========================================================================
+       BAND 03: INTERACTIVE PARAMETRIC SIZING & LIVE QUOTE LEDGER (SYS-04 CORE)
+       ========================================================================= */
+    .calc-band {
+      padding: 64px 24px 80px;
+      background: var(--bg-canvas);
+    }
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 18px;
+    }
+    .calc-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 26px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .panel-head h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tier-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tier-card {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      border-radius: 6px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tier-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .tier-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      text-transform: uppercase;
+    }
+    .tier-card-price {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+    .tier-card-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field select, .field input {
+      width: 100%;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .guard-banner {
+      border-radius: 6px;
+      padding: 13px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+    .guard-SAFE {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--safe);
+      color: #A7F3D0;
+    }
+    .guard-WARN {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--warn);
+      color: #FDE68A;
+    }
+    .guard-BLOCK {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--hazard);
+      color: #FECACA;
+    }
+
+    /* Right Quote Ledger */
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 13.5px;
+    }
+    .ledger-row span:first-child { color: var(--text-secondary); }
+    .ledger-row strong { font-family: var(--font-mono); }
+    .ledger-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 2px solid var(--accent);
+      margin-top: 10px;
+      padding-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .payload-preview {
+      margin-top: 18px;
+      background: #06090D;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #CBD5E1;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .hero-split > *, .territory-grid > *, .calc-grid > *, .sla-strip > *, .tier-cards > *, .inputs-grid > * {
+      min-width: 0;
+    }
+    .studio-bar, .site-nav, .hero, .territory-band, .calc-band {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @media (max-width: 1040px) {
+      .hero-split, .territory-grid, .calc-grid { grid-template-columns: 1fr; }
+      .sla-strip { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .tier-cards, .inputs-grid, .sla-strip, .stage-specs { grid-template-columns: 1fr; }
+      .studio-bar { padding: 8px 12px; max-width: 100%; overflow-x: hidden; }
+      .site-nav { padding: 12px 14px; max-width: 100%; }
+      .nav-inner { gap: 12px; width: 100%; }
+      .hero-inner { padding: 28px 14px 0; }
+      .territory-band, .calc-band { padding-left: 14px; padding-right: 14px; }
+      .preset-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 6px; }
+      .preset-btn { font-size: 9.5px; padding: 7px 8px; white-space: normal; line-height: 1.25; text-align: left; min-width: 0; }
+      .studio-badge { white-space: normal; line-height: 1.3; font-size: 9.5px; }
+      .logo-cluster { width: 100%; min-width: 0; }
+      .logo-cluster > div:last-child { min-width: 0; flex: 1; }
+      .logo-title { font-size: 17px; }
+      .logo-sub { font-size: 9px; white-space: normal; letter-spacing: 0.08em; }
+      .hero-split > div, .panel, .blueprint-stage { min-width: 0; max-width: 100%; }
+      .hero-title { font-size: clamp(1.9rem, 8.6vw, 2.7rem); }
+      .hero-sub { font-size: 14.5px; max-width: 100%; }
+      .payload-preview { white-space: pre-wrap; word-break: break-word; }
+    }
+  </style>
+</head>
+<body data-preset="apex">
+
+  <!-- STUDIO PRESET BAR -->
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <div class="four-sq">
+        <span style="background:#2B7C72"></span><span style="background:#123F38"></span>
+        <span style="background:#A9CFC7"></span><span style="background:#D9A62E"></span>
+      </div>
+      <span>CONTEXT &amp; MUSE BLUEPRINTS</span>
+      <span class="studio-badge">EDITION 02 // COMMERCIAL QUOTE &amp; TERRITORY TEMPLATE</span>
+    </div>
+    <div class="preset-tabs" role="tablist">
+      <button type="button" class="preset-btn active" onclick="applyPreset('apex')">01 · Apex Roll-Off &amp; Hauling</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('metrovault')">02 · MetroVault Storage Pods</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('summit')">03 · Summit Event &amp; Tent Ops</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('gridline')">04 · Gridline Commercial HVAC</button>
+    </div>
+  </header>
+
+  <!-- DE-BRANDED CONFIGURABLE OPERATOR NAV -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <div class="logo-cluster">
+        <div class="logo-mark" id="brand-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="7" width="18" height="11" rx="1"/>
+            <path d="M7 7V4h10v3M7 18v2M17 18v2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-title" id="brand-name">APEX CONTAINER &amp; HAULING</div>
+          <div class="logo-sub" id="brand-tagline">METRO CORRIDOR · COMMERCIAL &amp; RESIDENTIAL DISPATCH</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#top" class="active-link">Overview</a>
+        <a href="#coverage-band">Service Zones</a>
+        <a href="#calculator-band">Sizing &amp; Pricing</a>
+        <a href="#calculator-band">Dispatch Spec</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="tel:+15550194820" class="btn-phone" id="brand-phone">(555) 019-4820</a>
+        <a href="#calculator-band" class="btn-cta-sm">Instant Quote →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- IMPROVED INDUSTRIAL HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-split">
+        <div>
+          <div class="hero-eyebrow" id="hero-eyebrow">REGIONAL FLEET &amp; CONTAINER DISPATCH</div>
+          <h1 class="hero-title" id="hero-title">
+            CLEANER JOB SITES.
+            <span class="line-accent">INSTANT QUOTING.</span>
+            ZERO PHONE TAG.
+          </h1>
+          <p class="hero-sub" id="hero-sub">
+            Transparent flat-rate equipment sizing, automated payload safety guardrails, and zone-calibrated dispatch scheduling across 40+ regional service corridors.
+          </p>
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <span>5.0 Verified Commercial &amp; Contractor Rating</span>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#calculator-band" class="hero-btn-primary">
+              <span>CONFIGURE SIZE &amp; QUOTE ↓</span>
+              <small>Upfront pricing · No phone tag required</small>
+            </a>
+            <a href="tel:+15550194820" class="hero-btn-sec">
+              <span>CALL DISPATCH DESK</span>
+              <small id="hero-cta-phone">(555) 019-4820 · Direct Scheduling</small>
+            </a>
+          </div>
+        </div>
+
+        <!-- CLEAN TECHNICAL SCHEMATIC SPECIMEN (NO HARDCODED CLIENT PHOTOS) -->
+        <div class="blueprint-stage">
+          <div class="stage-topbar">
+            <span id="stage-label">SPECIMEN UNIT // PARAMETRIC MODEL VIEW</span>
+            <span style="color:var(--accent);font-weight:700" id="stage-code">TEMPLATE ENGINE V2</span>
+          </div>
+          <div class="stage-svg-wrap" id="stage-svg-container"></div>
+          <div class="stage-specs" id="stage-specs"></div>
+        </div>
+      </div>
+
+      <!-- 4 OPERATIONAL SLA STRIP ITEMS -->
+      <div class="sla-strip" id="sla-strip"></div>
+    </div>
+  </section>
+
+  <!-- TERRITORY COVERAGE & QUICK-SELECT STRIP -->
+  <section class="territory-band" id="coverage-band">
+    <div class="band-inner">
+      <div class="territory-grid">
+        <div class="territory-copy">
+          <div style="font:700 11px var(--font-mono);color:var(--accent);letter-spacing:0.14em">SERVING REGIONAL CORRIDORS</div>
+          <h2 id="territory-title">4 REGIONAL ZONES &amp; 40+ SERVICE CITIES</h2>
+          <p style="font-size:14px;color:var(--text-secondary)" id="territory-desc">
+            Select a municipal zone below to preview automated distance surcharges, delivery SLA windows, and right-of-way permit rules in real time.
+          </p>
+          <div class="zone-pills" id="zone-pills"></div>
+        </div>
+
+        <div class="map-card">
+          <div style="display:flex;justify-content:space-between;font:700 10.5px var(--font-mono);color:var(--text-secondary);margin-bottom:8px">
+            <span>ZONE DISPATCH TELEMETRY</span>
+            <span id="active-zone-badge" style="color:var(--accent)">ZONE A · METRO CORE</span>
+          </div>
+          <svg viewBox="0 0 460 220" width="100%" style="display:block;background:#06090D;border-radius:5px;border:1px solid var(--border-subtle)">
+            <defs>
+              <pattern id="smallGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="460" height="220" fill="url(#smallGrid)"/>
+            <!-- Corridors -->
+            <path d="M40 165 Q 210 120 420 55" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+            <path d="M75 40 Q 235 105 390 185" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" fill="none"/>
+            <!-- Outer boundary polygon -->
+            <polygon points="105,42 260,26 378,76 355,172 195,192 78,142" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+            <circle cx="228" cy="110" r="68" fill="none" stroke="var(--accent)" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+            <!-- Nodes -->
+            <circle cx="228" cy="110" r="7" fill="var(--accent)"/>
+            <circle cx="228" cy="110" r="16" fill="none" stroke="var(--accent)" stroke-opacity="0.5"/>
+            <rect x="242" y="96" width="104" height="24" rx="3" fill="#0B0F14" stroke="var(--accent)" stroke-width="1"/>
+            <text x="294" y="112" text-anchor="middle" fill="#FFFFFF" font-family="DM Mono, monospace" font-size="10" font-weight="700" id="map-pin-label">METRO CORE</text>
+            <circle cx="132" cy="86" r="4" fill="#94A3B8"/>
+            <text x="132" y="76" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="9">NORTH HUB</text>
+            <circle cx="332" cy="148" r="4" fill="#94A3B8"/>
+            <text x="332" y="164" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="9">EAST CORRIDOR</text>
+          </svg>
+        </div>
+
+        <div class="quick-sizes-card">
+          <div class="quick-sizes-head">
+            <span style="color:var(--accent)">■</span>
+            <span id="quick-box-title">AVAILABLE CONFIGURATIONS</span>
+          </div>
+          <div class="quick-tier-pills" id="quick-tier-pills"></div>
+          <a href="#calculator-band" class="quick-cta">OPEN FULL QUOTE ENGINE →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PARAMETRIC SIZING & LIVE QUOTE LEDGER -->
+  <section class="calc-band" id="calculator-band">
+    <div class="band-inner">
+      <div class="calc-header">
+        <div>
+          <div style="font:700 11px var(--font-mono);color:var(--accent);letter-spacing:0.14em">SYSTEM CORE // PARAMETRIC SIZING &amp; SAFETY ENGINE</div>
+          <h2 id="calc-title">INTERACTIVE QUOTING &amp; DISPATCH CONFIGURATOR</h2>
+        </div>
+        <div style="font:500 12px var(--font-mono);color:var(--text-secondary)">
+          Switch industry presets in top bar to inspect live engine portability
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- LEFT CONFIGURATOR -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>1. Select Tier &amp; Job Parameters</h3>
+            <span style="font:600 10.5px var(--font-mono);color:var(--accent)">LIVE GUARDRAILS</span>
+          </div>
+
+          <div class="tier-cards" id="tier-cards"></div>
+
+          <div class="inputs-grid">
+            <div class="field">
+              <label for="material-select" id="material-label">Load / Job Profile</label>
+              <select id="material-select" onchange="recalculate()"></select>
+            </div>
+            <div class="field">
+              <label for="duration-input" id="duration-label">Duration / Term (Days)</label>
+              <input id="duration-input" type="number" min="1" max="30" value="5" onchange="recalculate()" oninput="recalculate()" />
+            </div>
+            <div class="field">
+              <label for="weight-input" id="weight-label">Estimated Load (Tons)</label>
+              <input id="weight-input" type="number" step="0.2" min="0.5" max="12" value="1.8" onchange="recalculate()" oninput="recalculate()" />
+            </div>
+            <div class="field">
+              <label for="zone-select">Territory / Corridor Zone</label>
+              <select id="zone-select" onchange="onZoneDropdownChange()"></select>
+            </div>
+          </div>
+
+          <div class="guard-banner guard-SAFE" id="guard-banner"></div>
+        </div>
+
+        <!-- RIGHT ITEMIZED QUOTE LEDGER -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>2. Instant Itemized Quote Ledger</h3>
+            <span style="font:600 10.5px var(--font-mono);color:var(--safe)">STRUCTURED PAYLOAD</span>
+          </div>
+
+          <div id="ledger-rows"></div>
+
+          <div class="ledger-total">
+            <span>ESTIMATED TOTAL QUOTE:</span>
+            <span style="color:var(--accent)" id="ledger-total-val">$0.00</span>
+          </div>
+
+          <pre class="payload-preview" id="payload-preview"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PRESETS = {
+      apex: {
+        name: 'APEX CONTAINER & HAULING',
+        tagline: 'METRO CORRIDOR · ROLL-OFF & SITE FLEET DISPATCH',
+        phone: '(555) 019-4820',
+        eyebrow: 'COMMERCIAL & RESIDENTIAL ROLL-OFF RENTALS',
+        headline: ['CLEANER JOB SITES.', 'INSTANT QUOTING.', 'ZERO PHONE TAG.'],
+        sub: 'Upfront flat-rate container sizing, automated 4.5-ton hoist safety guardrails, and instant territory fee verification across 40+ metro service corridors.',
+        stageLabel: 'UNIT SPECIMEN // ROLL-OFF CONTAINER ELEVATION',
+        stageCode: 'MODULAR CONTAINER TEMPLATE',
+        specs: [
+          { k: 'VOLUMES', v: '15 / 20 / 25 YD' },
+          { k: 'HOIST CAP', v: '4.5 TONS MAX' },
+          { k: 'CORRIDORS', v: '40+ ZONES' }
+        ],
+        slas: [
+          { t: 'Same-Day Dispatch', d: 'Priority morning & afternoon drop windows' },
+          { t: 'Zone Fee Clarity', d: 'Address-verified mileage before checkout' },
+          { t: 'Flat-Rate Pricing', d: 'Zero hidden environmental surcharges' },
+          { t: 'Driveway Protection', d: 'Protective timber boards placed every drop' }
+        ],
+        unitLabel: 'Load Weight (Tons)',
+        durationLabel: 'Rental Duration (Days)',
+        materialLabel: 'Debris & Material Profile',
+        hoistCap: 4.5,
+        includedDays: 5,
+        extraDayFee: 20,
+        overageRate: 80,
+        tiers: [
+          { id: 't1', label: '15 YARD ROLL-OFF', short: '15 YARD', price: 385, meta: "14'L × 7.5'W × 4.5'H · 1.5 Tons incl.", includedUnits: 1.5, capLabel: '4–5 Pickup Loads' },
+          { id: 't2', label: '20 YARD ROLL-OFF', short: '20 YARD', price: 425, meta: "16'L × 7.5'W × 5.0'H · 2.0 Tons incl.", includedUnits: 2.0, capLabel: '6–8 Pickup Loads' },
+          { id: 't3', label: '25 YARD ROLL-OFF', short: '25 YARD', price: 475, meta: "16'L × 7.5'W × 6.0'H · 2.5 Tons incl.", includedUnits: 2.5, capLabel: '8–10 Pickup Loads' }
+        ],
+        materials: [
+          { label: 'Residential Cleanout & Mixed Household (~200 lbs/yd³)', blockHeavy: false },
+          { label: 'Construction Framing & Remodel Debris (~300 lbs/yd³)', blockHeavy: false },
+          { label: 'Roofing Shingles / Dense Tear-Off (~600 lbs/yd³)', blockHeavy: false },
+          { label: 'Concrete, Brick, Dirt or Clean Fill (Hoist Limit Check)', blockHeavy: true }
+        ],
+        zones: [
+          { id: 'z1', name: 'Zone A · Metro Core', badge: 'ZONE A · INCLUDED', sla: 'Same-Day Window', fee: 0, pin: 'METRO CORE ($0)' },
+          { id: 'z2', name: 'Zone B · North Tech Corridor', badge: 'ZONE B · +$25', sla: 'Next-Morning Drop', fee: 25, pin: 'NORTH CORRIDOR (+$25)' },
+          { id: 'z3', name: 'Zone C · East Industrial Basin', badge: 'ZONE C · +$35', sla: '24h Scheduled Window', fee: 35, pin: 'EAST BASIN (+$35)' },
+          { id: 'z4', name: 'Zone D · Outer Perimeter', badge: 'ZONE D · +$65', sla: '48h Route Window', fee: 65, pin: 'OUTER BELT (+$65)' }
+        ]
+      },
+      metrovault: {
+        name: 'METROVAULT PORTABLE STORAGE',
+        tagline: 'CLIMATE-SEALED STEEL PODS · ON-SITE & WAREHOUSE VAULT',
+        phone: '(555) 014-8820',
+        eyebrow: 'WEATHERPROOF PORTABLE SITE STORAGE PODS',
+        headline: ['PROTECTED ON-SITE.', 'MONTHLY CLARITY.', 'ZERO BROKER FEES.'],
+        sub: 'Select your steel storage container footprint, calculate driveway placement vs climate-vault transfer fees, and lock guaranteed monthly rates.',
+        stageLabel: 'UNIT SPECIMEN // CLIMATE-SEALED POD CHASSIS',
+        stageCode: 'MODULAR STORAGE TEMPLATE',
+        specs: [
+          { k: 'POD SIZES', v: '12 / 16 / 20 FT' },
+          { k: 'LIFT CAP', v: '6,000 LBS MAX' },
+          { k: 'FACILITY', v: 'CLIMATE VAULT' }
+        ],
+        slas: [
+          { t: 'Level-Lift Loading', d: 'Horizontal crane stays level with contents' },
+          { t: 'Weather-Tight Seal', d: 'Galvanized steel roof + dual latch doors' },
+          { t: 'Flexible Storage', d: 'Keep on driveway or store in climate vault' },
+          { t: 'No Hidden Lock-In', d: 'Pro-rated extension & instant pickup call' }
+        ],
+        unitLabel: 'Estimated Cargo Weight (Tons)',
+        durationLabel: 'Initial Term (Days)',
+        materialLabel: 'Contents & Protection Profile',
+        hoistCap: 3.0,
+        includedDays: 30,
+        extraDayFee: 8,
+        overageRate: 95,
+        tiers: [
+          { id: 't1', label: '12-FT STORAGE POD', short: '12-FT POD', price: 189, meta: "12'L × 8'W × 8'H · 1–2 Room Apartment", includedUnits: 2.0, capLabel: '768 cu ft Capacity' },
+          { id: 't2', label: '16-FT STORAGE POD', short: '16-FT POD', price: 229, meta: "16'L × 8'W × 8'H · 2–3 Bedroom Home", includedUnits: 2.5, capLabel: '1,024 cu ft Capacity' },
+          { id: 't3', label: '20-FT FLEET VAULT', short: '20-FT VAULT', price: 279, meta: "20'L × 8'W × 8'H · Full Renovation / Retail", includedUnits: 3.0, capLabel: '1,280 cu ft Capacity' }
+        ],
+        materials: [
+          { label: 'Packaged Household Goods & Furniture', blockHeavy: false },
+          { label: 'Retail Fixture & Seasonal Stock Rotation', blockHeavy: false },
+          { label: 'Office Archive & Pallets', blockHeavy: false },
+          { label: 'Unbraced Heavy Stone / Machinery Over 6,000 lbs', blockHeavy: true }
+        ],
+        zones: [
+          { id: 'z1', name: 'Metro Core (Driveway Stay)', badge: 'METRO · $0 DELIVERY', sla: 'Next-Day Pod Drop', fee: 0, pin: 'METRO ZONE ($0)' },
+          { id: 'z2', name: 'Climate Vault Transfer', badge: 'CLIMATE VAULT · +$75', sla: 'Insured Redelivery', fee: 75, pin: 'CLIMATE VAULT (+$75)' },
+          { id: 'z3', name: 'Regional Cross-Metro Move', badge: 'CROSS-METRO · +$110', sla: 'Guaranteed 48h Window', fee: 110, pin: 'CROSS-METRO (+$110)' },
+          { id: 'z4', name: 'Extended Rural Perimeter', badge: 'OUTER ROUTE · +$145', sla: 'Scheduled Weekly Run', fee: 145, pin: 'OUTER ROUTE (+$145)' }
+        ]
+      },
+      summit: {
+        name: 'SUMMIT SITE & EVENT RENTALS',
+        tagline: 'COMMERCIAL TENTS · STAGING · POWER & CLIMATE',
+        phone: '(555) 017-9340',
+        eyebrow: 'TURNKEY EVENT & SITE INFRASTRUCTURE',
+        headline: ['SCALED TO YOUR', 'GUEST COUNT.', 'CONFIRMED DATES.'],
+        sub: 'Instant tent footprint sizing, surface anchoring triage (grass stakes vs asphalt water ballast), and conflict-free delivery routing.',
+        stageLabel: 'SITE SPECIMEN // MARQUEE TENT & BALLAST GRID',
+        stageCode: 'EVENT INFRASTRUCTURE TEMPLATE',
+        specs: [
+          { k: 'FOOTPRINTS', v: '20×20 TO 40×60' },
+          { k: 'WIND RATING', v: '70 MPH BALLAST' },
+          { k: 'SURFACE', v: 'GRASS / PAVED' }
+        ],
+        slas: [
+          { t: 'Surface Safety Match', d: 'Stakes for turf or water barrels for asphalt' },
+          { t: 'Buffer-Locked Dates', d: 'Zero double-booked inventory windows' },
+          { t: 'Sanitized & Inspected', d: 'Pre-event canopy & power inspection log' },
+          { t: 'Clean Strike SLA', d: 'Guaranteed teardown window post-event' }
+        ],
+        unitLabel: 'Guest / Load Capacity Index',
+        durationLabel: 'Event Days Needed',
+        materialLabel: 'Venue Surface & Anchoring Type',
+        hoistCap: 5.0,
+        includedDays: 3,
+        extraDayFee: 95,
+        overageRate: 65,
+        tiers: [
+          { id: 't1', label: '20×30 FRAME TENT', short: '20×30 TENT', price: 540, meta: 'Up to 60 seated guests · 600 sq ft clear-span', includedUnits: 2.0, capLabel: '60 Seated Guests' },
+          { id: 't2', label: '30×45 PAVILION PKG', short: '30×45 PAVILION', price: 890, meta: 'Up to 135 seated guests · Lighting + Sidewalls', includedUnits: 3.0, capLabel: '135 Seated Guests' },
+          { id: 't3', label: '40×60 GALA COMPLEX', short: '40×60 COMPLEX', price: 1490, meta: 'Up to 240 guests · Staging + HVAC Ready', includedUnits: 4.0, capLabel: '240 Seated Guests' }
+        ],
+        materials: [
+          { label: 'Natural Grass / Turf (Steel Stake Anchoring Included)', blockHeavy: false },
+          { label: 'Concrete / Pavers (Water Ballast Weight Barrels Req.)', blockHeavy: false },
+          { label: 'Sloped Terrain / Courtyard (Elevation Leveling Check)', blockHeavy: false },
+          { label: 'Unverified Utility Zone (Underground Utility Clearance Needed)', blockHeavy: true }
+        ],
+        zones: [
+          { id: 'z1', name: 'Zone 1 · City Center Venues', badge: 'CORE · FREE DROP', sla: 'Morning Setup Crew', fee: 0, pin: 'CITY VENUES ($0)' },
+          { id: 'z2', name: 'Zone 2 · Suburban Estates', badge: 'SUBURBAN · +$65', sla: 'Dedicated Truck Slot', fee: 65, pin: 'SUBURBAN (+$65)' },
+          { id: 'z3', name: 'Zone 3 · Vineyard & Ranch Sites', badge: 'RANCH ROUTE · +$120', sla: 'Day-Before Install', fee: 120, pin: 'RANCH VENUES (+$120)' },
+          { id: 'z4', name: 'Zone 4 · Regional Festival Grounds', badge: 'REGIONAL · +$190', sla: '2-Day Advance Crew', fee: 190, pin: 'REGIONAL (+$190)' }
+        ]
+      },
+      gridline: {
+        name: 'GRIDLINE MECHANICAL & COIL',
+        tagline: 'MULTI-PROPERTY COMMERCIAL HVAC & PTAC REFURBISHMENT',
+        phone: '(555) 012-7740',
+        eyebrow: 'COMMERCIAL PROPERTY SYSTEMS & B2B SERVICE INTAKE',
+        headline: ['STOP REPLACING', 'SALVAGEABLE', 'CHASSIS UNITS.'],
+        sub: 'Compare multi-property refurbishment vs OEM swap costs upfront, flag wall-sleeve louver bottlenecks early, and generate a structured scope brief.',
+        stageLabel: 'SYSTEM SPECIMEN // MULTI-ZONE PTAC CHASSIS',
+        stageCode: 'B2B MECHANICAL TEMPLATE',
+        specs: [
+          { k: 'SAVINGS', v: '42–58% VS OEM' },
+          { k: 'BATCHES', v: '10 / 25 / 50 UNITS' },
+          { k: 'SLA', v: '48H DIAGNOSTIC' }
+        ],
+        slas: [
+          { t: 'Zero Room Downtime', d: 'Hot-swap chassis turnaround keeps rooms rentable' },
+          { t: 'Louver & Drain Audit', d: 'Flags airflow recirculation before compressor failure' },
+          { t: 'Portfolio-Wide SKU Map', d: 'Tracks serial units across multiple properties' },
+          { t: 'Itemized CapEx Report', d: 'Board-ready repair vs replace savings ledger' }
+        ],
+        unitLabel: 'Floor / Complex Wing Count',
+        durationLabel: 'Turnaround Window (Days)',
+        materialLabel: 'Property Chassis Condition Profile',
+        hoistCap: 6.0,
+        includedDays: 7,
+        extraDayFee: 0,
+        overageRate: 140,
+        tiers: [
+          { id: 't1', label: '10-UNIT PILOT BATCH', short: '10 UNITS', price: 1850, meta: 'Single wing audit · Coil clean + Drain pan seal', includedUnits: 2.0, capLabel: '$185 / Unit Effective' },
+          { id: 't2', label: '25-UNIT FLOOR RETROFIT', short: '25 UNITS', price: 4250, meta: 'Full floor PM · Motor + valve bench test', includedUnits: 3.5, capLabel: '$170 / Unit Effective' },
+          { id: 't3', label: '50-UNIT TOWER CONTRACT', short: '50 UNITS', price: 7900, meta: 'Property-wide overhaul + Spare float pool', includedUnits: 5.0, capLabel: '$158 / Unit Effective' }
+        ],
+        materials: [
+          { label: 'Standard Louver Ventilation · Coil Fin Restoration', blockHeavy: false },
+          { label: 'Coastal Corrosion · Protective Polymer Coating Added', blockHeavy: false },
+          { label: 'Restricted Wall Sleeve · Static Pressure Bypass Fix', blockHeavy: false },
+          { label: 'Hazardous Refrigerant Leak · EPA Recovery Protocol Req.', blockHeavy: true }
+        ],
+        zones: [
+          { id: 'z1', name: 'Tier A · In-Metro Portfolio', badge: 'IN-METRO · INCLUDED', sla: '48h Site Walk', fee: 0, pin: 'IN-METRO ($0)' },
+          { id: 'z2', name: 'Tier B · Regional Corridor', badge: 'REGIONAL · +$150', sla: '72h Field Crew', fee: 150, pin: 'REGIONAL (+$150)' },
+          { id: 'z3', name: 'Tier C · Multi-State Fleet', badge: 'MULTI-STATE · +$320', sla: '5-Day Freight Crate', fee: 320, pin: 'MULTI-STATE (+$320)' },
+          { id: 'z4', name: 'Emergency Chiller / Peak Surge', badge: 'PRIORITY · +$450', sla: '24h Emergency Crew', fee: 450, pin: 'PRIORITY (+$450)' }
+        ]
+      }
+    };
+
+    let activePresetKey = 'apex';
+    let selectedTierIndex = 1;
+    let selectedZoneIndex = 0;
+
+    function buildSchematicSVG(key) {
+      if (key === 'metrovault') {
+        return `<svg viewBox="0 0 420 185" width="100%" style="display:block">
+          <rect x="65" y="42" width="290" height="96" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="65" y1="70" x2="355" y2="70" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 3"/>
+          <line x1="125" y1="42" x2="125" y2="138" stroke="rgba(255,255,255,0.2)"/>
+          <line x1="185" y1="42" x2="185" y2="138" stroke="rgba(255,255,255,0.2)"/>
+          <line x1="245" y1="42" x2="245" y2="138" stroke="rgba(255,255,255,0.2)"/>
+          <line x1="305" y1="42" x2="305" y2="138" stroke="rgba(255,255,255,0.2)"/>
+          <line x1="65" y1="22" x2="355" y2="22" stroke="#94A3B8" stroke-width="1"/>
+          <text x="210" y="17" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="10">WIDTH SPEC: 12' / 16' / 20' STEEL CHASSIS</text>
+          <text x="210" y="166" text-anchor="middle" fill="var(--accent)" font-family="DM Mono, monospace" font-size="10.5">CLIMATE-SEALED POD · LEVEL-LIFT CRANE ENVELOPE</text>
+        </svg>`;
+      }
+      if (key === 'summit') {
+        return `<svg viewBox="0 0 420 185" width="100%" style="display:block">
+          <polygon points="210,24 358,76 62,76" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="78" y="76" width="264" height="62" fill="none" stroke="rgba(255,255,255,0.35)" stroke-dasharray="5 3"/>
+          <rect x="44" y="122" width="16" height="16" fill="var(--accent)"/>
+          <rect x="360" y="122" width="16" height="16" fill="var(--accent)"/>
+          <text x="210" y="60" text-anchor="middle" fill="#FFFFFF" font-family="DM Mono, monospace" font-size="10">CLEAR-SPAN CANOPY · 70 MPH RATED</text>
+          <text x="210" y="166" text-anchor="middle" fill="var(--accent)" font-family="DM Mono, monospace" font-size="10.5">GRASS STAKES VS ASPHALT BALLAST ANCHORING</text>
+        </svg>`;
+      }
+      if (key === 'gridline') {
+        return `<svg viewBox="0 0 420 185" width="100%" style="display:block">
+          <rect x="52" y="34" width="316" height="104" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="72" y="52" width="126" height="68" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+          <rect x="218" y="52" width="130" height="30" fill="none" stroke="rgba(255,255,255,0.28)"/>
+          <rect x="218" y="90" width="130" height="30" fill="none" stroke="rgba(255,255,255,0.28)"/>
+          <text x="135" y="90" text-anchor="middle" fill="#FFFFFF" font-family="DM Mono, monospace" font-size="10">COIL CORE</text>
+          <text x="283" y="71" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="9.5">AIRFLOW SEAL</text>
+          <text x="283" y="109" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="9.5">DRAIN LINE</text>
+          <text x="210" y="166" text-anchor="middle" fill="var(--accent)" font-family="DM Mono, monospace" font-size="10.5">CHASSIS RESTORATION · 42–58% CAPEX SAVINGS</text>
+        </svg>`;
+      }
+      // Default: Apex Roll-Off Container Schematic
+      return `<svg viewBox="0 0 420 185" width="100%" style="display:block">
+        <polygon points="62,48 340,48 358,136 80,136" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="128" y1="48" x2="142" y2="136" stroke="rgba(255,255,255,0.25)"/>
+        <line x1="198" y1="48" x2="212" y2="136" stroke="rgba(255,255,255,0.25)"/>
+        <line x1="268" y1="48" x2="282" y2="136" stroke="rgba(255,255,255,0.25)"/>
+        <circle cx="96" cy="144" r="7" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="342" cy="144" r="7" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="62" y1="24" x2="340" y2="24" stroke="#94A3B8" stroke-width="1"/>
+        <text x="201" y="18" text-anchor="middle" fill="#94A3B8" font-family="DM Mono, monospace" font-size="10">LENGTH: 14'–16' CLEARANCE · SWING-DOOR REAR GATE</text>
+        <text x="210" y="172" text-anchor="middle" fill="var(--accent)" font-family="DM Mono, monospace" font-size="10.5">PARAMETRIC ROLL-OFF FOOTPRINT · 4.5-TON HOIST CHECK</text>
+      </svg>`;
+    }
+
+    function applyPreset(key) {
+      activePresetKey = key;
+      document.body.setAttribute('data-preset', key);
+      const btns = document.querySelectorAll('.preset-btn');
+      const keys = Object.keys(PRESETS);
+      btns.forEach((b, i) => b.classList.toggle('active', keys[i] === key));
+
+      const p = PRESETS[key];
+      document.getElementById('brand-name').textContent = p.name;
+      document.getElementById('brand-tagline').textContent = p.tagline;
+      document.getElementById('brand-phone').textContent = p.phone;
+      document.getElementById('hero-cta-phone').textContent = p.phone + ' · Direct Scheduling';
+      document.getElementById('hero-eyebrow').textContent = p.eyebrow;
+      document.getElementById('hero-title').innerHTML = `${p.headline[0]}<span class="line-accent">${p.headline[1]}</span>${p.headline[2]}`;
+      document.getElementById('hero-sub').textContent = p.sub;
+      document.getElementById('stage-label').textContent = p.stageLabel;
+      document.getElementById('stage-code').textContent = p.stageCode;
+      document.getElementById('stage-svg-container').innerHTML = buildSchematicSVG(key);
+
+      document.getElementById('stage-specs').innerHTML = p.specs
+        .map((s) => `<div class="stage-spec-cell"><div class="stage-spec-k">${s.k}</div><div class="stage-spec-v">${s.v}</div></div>`)
+        .join('');
+
+      document.getElementById('sla-strip').innerHTML = p.slas
+        .map((s, idx) => `<div class="sla-item"><div class="sla-icon">0${idx + 1}</div><div><div class="sla-title">${s.t}</div><div class="sla-desc">${s.d}</div></div></div>`)
+        .join('');
+
+      document.getElementById('material-label').textContent = p.materialLabel;
+      document.getElementById('duration-label').textContent = p.durationLabel;
+      document.getElementById('weight-label').textContent = p.unitLabel;
+      document.getElementById('duration-input').value = p.includedDays;
+
+      const matSel = document.getElementById('material-select');
+      matSel.innerHTML = p.materials.map((m, idx) => `<option value="${idx}">${m.label}</option>`).join('');
+
+      const zoneSel = document.getElementById('zone-select');
+      zoneSel.innerHTML = p.zones.map((z, idx) => `<option value="${idx}">${z.name} (${z.fee === 0 ? 'Included' : '+$' + z.fee})</option>`).join('');
+
+      selectedTierIndex = 1;
+      selectedZoneIndex = 0;
+      renderInteractiveControls();
+      recalculate();
+    }
+
+    function renderInteractiveControls() {
+      const p = PRESETS[activePresetKey];
+      document.getElementById('zone-pills').innerHTML = p.zones
+        .map((z, i) => `<button type="button" class="zone-pill ${i === selectedZoneIndex ? 'active' : ''}" onclick="selectZone(${i})">${z.name}</button>`)
+        .join('');
+
+      document.getElementById('quick-tier-pills').innerHTML = p.tiers
+        .map((t, i) => `<button type="button" class="quick-pill ${i === selectedTierIndex ? 'active' : ''}" onclick="selectTier(${i})">${t.short}</button>`)
+        .join('');
+
+      document.getElementById('tier-cards').innerHTML = p.tiers
+        .map((t, i) => `
+          <div class="tier-card ${i === selectedTierIndex ? 'active' : ''}" onclick="selectTier(${i})">
+            <div class="tier-card-title">${t.short}</div>
+            <div class="tier-card-price">$${t.price}</div>
+            <div class="tier-card-meta">${t.meta}</div>
+          </div>`)
+        .join('');
+
+      const activeZone = p.zones[selectedZoneIndex];
+      document.getElementById('active-zone-badge').textContent = activeZone.badge;
+      document.getElementById('map-pin-label').textContent = activeZone.pin;
+      document.getElementById('zone-select').value = String(selectedZoneIndex);
+    }
+
+    function selectTier(idx) {
+      selectedTierIndex = idx;
+      renderInteractiveControls();
+      recalculate();
+    }
+
+    function selectZone(idx) {
+      selectedZoneIndex = idx;
+      renderInteractiveControls();
+      recalculate();
+    }
+
+    function onZoneDropdownChange() {
+      selectedZoneIndex = Number(document.getElementById('zone-select').value || 0);
+      renderInteractiveControls();
+      recalculate();
+    }
+
+    function recalculate() {
+      const p = PRESETS[activePresetKey];
+      const tier = p.tiers[selectedTierIndex];
+      const zone = p.zones[selectedZoneIndex];
+      const matIdx = Number(document.getElementById('material-select').value || 0);
+      const material = p.materials[matIdx] || p.materials[0];
+      const days = Math.max(1, Number(document.getElementById('duration-input').value || p.includedDays));
+      const loadUnits = Math.max(0.5, Number(document.getElementById('weight-input').value || tier.includedUnits));
+
+      const extraDays = Math.max(0, days - p.includedDays);
+      const extraDayCost = extraDays * p.extraDayFee;
+      const overageUnits = Math.max(0, loadUnits - tier.includedUnits);
+      const overageCost = Math.round(overageUnits * p.overageRate);
+
+      const isBlocked = material.blockHeavy || loadUnits > p.hoistCap;
+      const isWarn = !isBlocked && overageUnits > 0;
+      const total = tier.price + extraDayCost + overageCost + zone.fee;
+
+      const guardEl = document.getElementById('guard-banner');
+      if (isBlocked) {
+        guardEl.className = 'guard-banner guard-BLOCK';
+        guardEl.innerHTML = `<strong>⚠ HARD SAFETY / COMPLIANCE HOLD (${loadUnits.toFixed(1)} > ${p.hoistCap} Cap):</strong> Route requires dedicated commercial dispatch review or smaller clean-load segmentation before automated scheduling.`;
+      } else if (isWarn) {
+        guardEl.className = 'guard-banner guard-WARN';
+        guardEl.innerHTML = `<strong>! ALLOWANCE OVERAGE DETECTED (+${overageUnits.toFixed(1)} units):</strong> Exceeds ${tier.short} included allowance (${tier.includedUnits}). Estimated overage ($${overageCost}) automatically added to quote.`;
+      } else {
+        guardEl.className = 'guard-banner guard-SAFE';
+        guardEl.innerHTML = `<strong>✓ CLEAR FOR AUTOMATED DISPATCH:</strong> Load (${loadUnits.toFixed(1)}) sits safely inside ${tier.short} envelope and ${zone.name} SLA (${zone.sla}).`;
+      }
+
+      document.getElementById('ledger-rows').innerHTML = `
+        <div class="ledger-row"><span>Selected Package</span><strong>${tier.label}</strong></div>
+        <div class="ledger-row"><span>Base Flat Rate (${p.includedDays}d incl.)</span><strong>$${tier.price.toFixed(2)}</strong></div>
+        <div class="ledger-row"><span>Extended Term (${extraDays} extra days)</span><strong>$${extraDayCost.toFixed(2)}</strong></div>
+        <div class="ledger-row"><span>Estimated Overage Allowance</span><strong>$${overageCost.toFixed(2)}</strong></div>
+        <div class="ledger-row"><span>Territory / Zone Surcharge (${zone.name})</span><strong>$${zone.fee.toFixed(2)}</strong></div>
+        <div class="ledger-row"><span>Dispatch SLA Window</span><strong style="color:var(--safe)">${zone.sla}</strong></div>
+      `;
+
+      document.getElementById('ledger-total-val').textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+
+      const payload = {
+        blueprint_engine: 'SYS-04-V1',
+        operator_preset: activePresetKey,
+        selected_tier: tier.label,
+        territory_zone: zone.name,
+        duration_days: days,
+        estimated_load: loadUnits,
+        guard_status: isBlocked ? 'HOLD_MANUAL_REVIEW' : isWarn ? 'ALLOWANCE_OVERAGE' : 'CLEAR_DISPATCH',
+        quote_total_usd: total
+      };
+      document.getElementById('payload-preview').textContent = JSON.stringify(payload, null, 2);
+    }
+
+    const qs = new URLSearchParams(location.search);
+    const initialPreset = PRESETS[qs.get('preset')] ? qs.get('preset') : 'apex';
+    applyPreset(initialPreset);
+  </script>
+</body>
+</html>

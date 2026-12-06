@@ -49,33 +49,40 @@ export default function HeroPanel({ onEnterRoom }) {
           </p>
         </div>
 
-        {/* Primary & Secondary Dual CTAs */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3.5 pt-1 sm:pt-2">
+        {/* Primary & Secondary Dual CTAs — Clear Outcome + Price Anchor */}
+        <div className="grid grid-cols-1 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
           <button
-            onClick={handleEnterWork}
-            className="group flex items-center justify-center gap-1.5 sm:gap-2 bg-[#D9A62E] text-[#141617] px-2.5 py-3 sm:px-6 sm:py-3.5 2xl:px-8 2xl:py-4 font-mono text-[10.5px] sm:text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.45rem,0.92rem)] font-bold uppercase tracking-wider whitespace-nowrap rounded shadow-lg hover:bg-[#e0b240] transition-all transform active:scale-95"
+            onClick={openBrief}
+            className="group flex items-center justify-center gap-1.5 sm:gap-2 bg-[#D9A62E] text-[#141617] px-3.5 py-3 sm:px-6 sm:py-3.5 2xl:px-8 2xl:py-4 font-mono text-[10.5px] sm:text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.45rem,0.92rem)] font-bold uppercase tracking-wider whitespace-nowrap rounded shadow-lg hover:bg-[#e0b240] transition-all transform active:scale-95"
           >
-            <span>Explore the Work</span>
-            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+            <span>Scope a Custom Build (From $2,500)</span>
+            <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
 
           <button
-            onClick={openBrief}
-            className="flex items-center justify-center gap-1.5 sm:gap-2 border border-[#DFDACE]/30 bg-[#2C3335]/85 text-[#EDE9E0] px-2.5 py-3 sm:px-5 sm:py-3.5 2xl:px-7 2xl:py-4 font-mono text-[10.5px] sm:text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.45rem,0.92rem)] uppercase tracking-wider whitespace-nowrap rounded hover:border-[#D9A62E] hover:text-[#D9A62E] transition-colors"
+            onClick={handleEnterWork}
+            className="flex items-center justify-center gap-1.5 sm:gap-2 border border-[#DFDACE]/30 bg-[#2C3335]/85 text-[#EDE9E0] px-3.5 py-3 sm:px-5 sm:py-3.5 2xl:px-7 2xl:py-4 font-mono text-[10.5px] sm:text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.45rem,0.92rem)] uppercase tracking-wider whitespace-nowrap rounded hover:border-[#D9A62E] hover:text-[#D9A62E] transition-colors"
           >
-            <span>Start a Project</span>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            <span>Explore Selected Work</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </button>
         </div>
 
-        {/* Secondary Wayfinding: Custom Commission vs. Ready-Made Blueprints + The Method */}
+        {/* Secondary Wayfinding: Ready-Made Blueprints ($39–$395), Free 60s Audit Sandbox & The Method */}
         <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-[#DFDACE]/75">
           <Link
             to="/blueprints"
             className="inline-flex items-center gap-1.5 text-[#EDE9E0] hover:text-[#D9A62E] transition-colors underline underline-offset-4 decoration-[#D9A62E]/60"
           >
             <Layers className="h-3.5 w-3.5 text-[#D9A62E] shrink-0" />
-            <span>Shop Ready-Made Blueprints</span>
+            <span>Shop Blueprints ($39–$395)</span>
+          </Link>
+          <span className="text-[#DFDACE]/30">•</span>
+          <Link
+            to="/prompt-pack"
+            className="inline-flex items-center gap-1.5 text-[#E5E750] hover:text-[#EDE9E0] transition-colors underline underline-offset-4 decoration-[#E5E750]/60"
+          >
+            <span>Test Your Site Free (60s Sandbox) →</span>
           </Link>
           <span className="text-[#DFDACE]/30">•</span>
           <Link
