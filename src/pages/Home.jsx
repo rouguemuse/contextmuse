@@ -29,9 +29,9 @@ export default function Home() {
               <HeroPanel onEnterRoom={pick} />
             </div>
 
-            {/* Right Column: 2×2 Connected Room Quadrant */}
+            {/* Right Column: 2×2 Connected Room Quadrant (stays 2×2 on mobile ≥360px so neighboring colors read together; compact rows <360px) */}
             <div className="w-full h-full bg-[#6F7573]">
-              <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 gap-px bg-[#6F7573] h-full w-full">
+              <div className="grid grid-cols-2 grid-rows-2 max-[359px]:grid-cols-1 max-[359px]:grid-rows-none gap-px bg-[#6F7573] h-full w-full">
                 {ROOMS.map((room, i) => (
                   <RoomTile key={room.id} room={room} index={i} onPick={pick} />
                 ))}

@@ -1012,7 +1012,7 @@ EXECUTE SECTIONS 01–04 (STAGE-01 PREVIEW SAMPLE):
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-5 border-t-[1.5px] border-[#141817]">
+                <div className="mt-8 pt-5 border-t-[1.5px] border-[#141817] space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openCheckoutDrawer('prompt-pack-39')}
@@ -1021,6 +1021,9 @@ EXECUTE SECTIONS 01–04 (STAGE-01 PREVIEW SAMPLE):
                     <span>Acquire 12-Stage Prompt Pack — $39</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
+                  <p className="font-sans text-xs text-[#141817]/80 leading-snug">
+                    Instant download of the 12-stage .MD dossier and Claude SKILL.md right after Stripe checkout.
+                  </p>
                 </div>
               </div>
 
@@ -1062,7 +1065,7 @@ EXECUTE SECTIONS 01–04 (STAGE-01 PREVIEW SAMPLE):
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-[#F2ECE1]/20">
+                <div className="mt-8 pt-5 border-t border-[#F2ECE1]/20 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openCheckoutDrawer('written-audit-149')}
@@ -1071,6 +1074,9 @@ EXECUTE SECTIONS 01–04 (STAGE-01 PREVIEW SAMPLE):
                     <span>Commission 48h Written Audit — $149</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
+                  <p className="font-sans text-xs text-[#F2ECE1]/80 leading-snug">
+                    Commissioned sprint: your written audit and annotated screenshots arrive by email within 48 hours of submitting your URL (Prompt Pack included immediately).
+                  </p>
                 </div>
               </div>
             </div>
@@ -1234,7 +1240,11 @@ EXECUTE SECTIONS 01–04 (STAGE-01 PREVIEW SAMPLE):
                     </div>
                     <div className="flex justify-between text-[11px] text-[#141817]/75">
                       <span>Delivery Mechanism</span>
-                      <span>Instant Auto-Download after Stripe Payment</span>
+                      <span>
+                        {selectedOffer === 'written-audit-149'
+                          ? 'Written audit emailed in 48h + instant Prompt Pack link'
+                          : 'Instant .MD download right after Stripe checkout'}
+                      </span>
                     </div>
                     <div className="flex justify-between text-[11px] text-[#123F38] font-bold border-t border-[#141817]/20 pt-2">
                       <span>TOTAL DUE TODAY (ONE-TIME)</span>

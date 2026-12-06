@@ -195,19 +195,26 @@ export default function RoomTile({ room, index, onPick }) {
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       style={{ backgroundColor: room.color, color: room.text }}
-      aria-label={`Enter Room ${room.num}: ${room.title} (${room.verb})`}
-      className="group relative flex flex-col justify-between p-4 sm:p-7 xl:p-[clamp(1.75rem,2.4vw,3.25rem)] text-left no-underline transition-all duration-300 hover:brightness-105 active:scale-[0.99] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D9A62E] focus:z-10 min-h-[168px] sm:min-h-[245px] xl:min-h-[295px] h-full overflow-hidden"
+      aria-label={`Enter Room ${room.num}: ${room.title}`}
+      className="group relative flex flex-col justify-between p-3.5 sm:p-7 xl:p-[clamp(1.75rem,2.4vw,3.25rem)] text-left no-underline transition-all duration-300 hover:brightness-105 active:scale-[0.99] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D9A62E] focus:z-10 min-h-[118px] max-[359px]:min-h-[68px] max-[359px]:flex-row max-[359px]:items-center max-[359px]:gap-3 sm:min-h-[245px] xl:min-h-[295px] h-full overflow-hidden"
     >
-      {/* Top Header Row */}
-      <div className="flex items-center justify-between border-b border-current/15 pb-2 sm:pb-2.5 2xl:pb-3.5">
-        <div className="flex items-center gap-2 font-mono text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.42rem,0.95rem)] uppercase tracking-wider font-bold opacity-90">
+      {/* Ultra-narrow (<360px) left color swatch indicator for compact row fallback */}
+      <span
+        aria-hidden="true"
+        className="hidden max-[359px]:block h-8 w-2 shrink-0 border border-current/25"
+        style={{ backgroundColor: room.id === 'blueprints' ? '#E5E750' : room.text, opacity: 0.25 }}
+      />
+
+      {/* Top Header Row — Compact number + arrow on mobile; full verb + badge on sm+ */}
+      <div className="flex items-center justify-between sm:border-b sm:border-current/15 pb-1 sm:pb-2.5 2xl:pb-3.5 max-[359px]:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-[10.5px] sm:text-xs 2xl:text-[clamp(0.75rem,0.45vw+0.42rem,0.95rem)] uppercase tracking-wider font-bold opacity-85 sm:opacity-90">
           <span>{room.num}</span>
-          <span>/</span>
-          <span className="tracking-widest">{room.verb}</span>
+          <span className="hidden sm:inline">/</span>
+          <span className="hidden sm:inline tracking-widest">{room.verb}</span>
         </div>
         <div className="flex items-center gap-2">
           <span
-            className={`font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 font-bold ${
+            className={`hidden sm:inline-block font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 font-bold ${
               room.id === 'blueprints'
                 ? 'bg-[#141414] text-[#E5E750] border border-[#E5E750]/40 shadow-[2px_2px_0_#E34232]'
                 : 'border border-current/25 opacity-75'
@@ -215,32 +222,35 @@ export default function RoomTile({ room, index, onPick }) {
           >
             {getRoleBadge()}
           </span>
-          <ArrowUpRight className="h-4 w-4 2xl:h-5 2xl:w-5 shrink-0 opacity-75 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
+          <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 2xl:h-5 2xl:w-5 shrink-0 opacity-80 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
         </div>
       </div>
 
-      {/* Center: Title, Blurb & Restrained Visual Motif */}
-      <div className="flex-1 flex flex-col justify-between py-2.5 sm:py-5 2xl:py-7">
+      {/* Center: Title, Short Description & Desktop Visual Motif */}
+      <div className="flex-1 flex flex-col justify-between py-1 sm:py-5 2xl:py-7 min-w-0">
         <div className="my-auto">
-          <h3 className="font-display text-xl sm:text-[26px] xl:text-[clamp(1.7rem,1.45vw+0.45rem,2.85rem)] font-black uppercase tracking-tight leading-[1.03] transition-transform duration-300 group-hover:-translate-y-0.5 flex items-center gap-2">
+          <h3 className="font-display text-[15px] sm:text-[26px] xl:text-[clamp(1.7rem,1.45vw+0.45rem,2.85rem)] font-black uppercase tracking-tight leading-[1.06] sm:leading-[1.03] transition-transform duration-300 group-hover:-translate-y-0.5 flex items-center gap-1.5 sm:gap-2">
             <span>{room.title}</span>
             {room.id === 'blueprints' && (
-              <Layers className="h-4 w-4 sm:h-5 sm:w-5 text-[#E5E750] shrink-0 transition-transform duration-300 group-hover:rotate-6 motion-reduce:transform-none" />
+              <Layers className="hidden sm:inline-block h-5 w-5 text-[#E5E750] shrink-0 transition-transform duration-300 group-hover:rotate-6 motion-reduce:transform-none" />
             )}
           </h3>
-          <p className="mt-1.5 sm:mt-2.5 2xl:mt-3.5 max-w-[36rem] text-xs sm:text-[13px] xl:text-[clamp(0.82rem,0.48vw+0.45rem,1.1rem)] opacity-90 font-sans leading-relaxed">
+          <p className="mt-1 sm:mt-2.5 2xl:mt-3.5 max-w-[36rem] text-[11.5px] sm:text-[13px] xl:text-[clamp(0.82rem,0.48vw+0.45rem,1.1rem)] opacity-90 font-sans leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
             {room.blurb}
           </p>
         </div>
 
-        {/* Blueprints preview is visible on mobile & desktop; other room motifs show on sm+ */}
-        <div className={room.id === 'blueprints' ? 'block mt-3 sm:mt-4 pt-1.5 2xl:mt-6' : 'hidden sm:block mt-4 pt-2 2xl:mt-6'}>
+        {/* Visual motifs shown on sm+ so mobile 2×2 squares stay compact and visible together */}
+        <div className="hidden sm:block mt-4 pt-2 2xl:mt-6">
           {renderVisualMotif()}
         </div>
       </div>
 
-      {/* Bottom Navigation Cue */}
-      <div className="flex items-center justify-between border-t border-current/15 pt-2 sm:pt-2.5 2xl:pt-3.5 font-mono text-[10.5px] sm:text-[11px] 2xl:text-[clamp(0.72rem,0.42vw+0.4rem,0.9rem)] opacity-90 group-hover:opacity-100 font-bold uppercase tracking-wider">
+      {/* Ultra-narrow (<360px) trailing arrow */}
+      <ArrowUpRight className="hidden max-[359px]:block h-4 w-4 shrink-0 opacity-85" />
+
+      {/* Bottom Navigation Cue — sm+ only (avoids redundant triple-labeling on mobile) */}
+      <div className="hidden sm:flex items-center justify-between border-t border-current/15 pt-2.5 2xl:pt-3.5 font-mono text-[11px] 2xl:text-[clamp(0.72rem,0.42vw+0.4rem,0.9rem)] opacity-90 group-hover:opacity-100 font-bold uppercase tracking-wider">
         <span className="flex items-center gap-1.5">
           {room.id === 'blueprints' && <Sparkles className="h-3.5 w-3.5 text-[#E5E750] shrink-0" />}
           <span>{getCue()}</span>

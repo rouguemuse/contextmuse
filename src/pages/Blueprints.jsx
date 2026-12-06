@@ -303,6 +303,7 @@ const PRACTICAL_COLLECTION = [
     terms: 'One-time purchase · Editable .DOCX + Print-Ready .PDF Templates',
     stripeUrl: 'https://buy.stripe.com/fZudR8bnLbKqfMPbO5ebu0a',
     ctaLabel: 'Acquire Document Set — $79',
+    deliveryNote: 'Instant download of all 4 archival .PDF and editable .DOCX templates right after Stripe checkout.',
     specs: [
       '01. Project Proposal + Scope of Work (3 Pages: Deliverables, 50/50 Split or 5% Prepay Discount & Quarterly Care Tiers)',
       '02. Internal Project Discovery Worksheet (4 Pages: Stack Map, Technical Complexity & 12-Signal Scope-Risk Matrix)',
@@ -362,6 +363,7 @@ const PRACTICAL_COLLECTION = [
     terms: 'Fixed-price custom production · Delivered as ready-to-post PNG, MP4 & UTM Guide',
     stripeUrl: 'https://buy.stripe.com/3cI14mdvT15Mbwz3hzebu0b',
     ctaLabel: 'Order 25-Asset Ad Pack — $149',
+    deliveryNote: 'Custom-produced for your brand and delivered as ready-to-post PNGs, MP4, and UTM sheet within 3–5 business days after intake.',
     specs: [
       '7 Vertical Pinterest Discovery Pins (1000×1500 · 2:3) + 4 Meta/IG Feed Squares (1080×1080 · 1:1)',
       '7 TikTok / Reels / Story Verticals (1080×1920 · 9:16) + 1 Motion Video Ad (.MP4)',
@@ -436,6 +438,7 @@ const PRACTICAL_COLLECTION = [
     terms: 'One-time purchase · Works with Claude (Desktop, Code & Skills), ChatGPT & Gemini',
     stripeUrl: 'https://buy.stripe.com/eVq14mezXeWCbwzg4lebu0c',
     ctaLabel: 'Acquire Prompt Pack — $39',
+    deliveryNote: 'Instant .MD download of all 12 prompts and the Claude Quality Auditor skill right after Stripe checkout.',
     spokeUrl: '/prompt-pack',
     spokeLabel: 'Full Landing Page & Live Sandbox',
     specs: [
@@ -497,6 +500,7 @@ const PRACTICAL_COLLECTION = [
     terms: 'Fixed-scope turnkey remediation · Delivered as drop-in code or direct PR',
     stripeUrl: 'https://buy.stripe.com/4gMbJ077v5m2bwz05nebu08',
     ctaLabel: 'Order SEO & Schema Fix — $149',
+    deliveryNote: 'Delivered as drop-in code or a direct PR within 48–72 hours after checkout and site access.',
     specs: [
       'Custom Schema.org JSON-LD injection (LocalBusiness, Product, SoftwareApplication, FAQPage)',
       'Rewritten high-CTR <title> and <meta name="description"> hierarchy across key routes',
@@ -526,6 +530,7 @@ const PRACTICAL_COLLECTION = [
     terms: 'Fixed-scope 48–72h sprint · No full rebuild required',
     stripeUrl: 'https://buy.stripe.com/8x2bJ077v01I9org4lebu09',
     ctaLabel: 'Book Conversion Sprint — $295',
+    deliveryNote: 'Completed on your live hero, mobile bar, and lead form within 48–72 hours after checkout and URL intake.',
     highlighted: true,
     specs: [
       'Above-the-fold headline, subheadline, and primary CTA rewrite for 3-second clarity',
@@ -556,6 +561,7 @@ const PRACTICAL_COLLECTION = [
     terms: '100% credited toward Custom Build · Includes $79 Document Dossier free',
     stripeUrl: 'https://buy.stripe.com/9B69AScrP7ua1VZ4lDebu0d',
     ctaLabel: 'Book Diagnostic & Deposit — $395',
+    deliveryNote: 'Written teardown delivered in 48–72 hours; the $79 Document Set unlocks immediately and $395 credits toward a Custom Build.',
     specs: [
       'Line-by-line architectural teardown of your live site, positioning, and conversion leaks',
       'Prioritized P0 / P1 / P2 Remediation Matrix + custom wireframe & architecture blueprint',
@@ -1141,6 +1147,14 @@ export default function Blueprints() {
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
 
+                        <p
+                          className={`font-sans text-[11.5px] leading-snug ${
+                            tier.primary ? 'text-[#F2ECE1]/80' : 'text-[#141817]/75'
+                          }`}
+                        >
+                          Instant .ZIP source download and permanent commercial license delivered immediately after Stripe checkout.
+                        </p>
+
                         <a
                           href={tier.specUrl}
                           target="_blank"
@@ -1227,6 +1241,9 @@ export default function Blueprints() {
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
+                <p className="font-sans text-xs text-[#141817]/80 leading-snug">
+                  Instant download of the standalone 4-preset HTML/CSS/JS quote engine package right after Stripe checkout.
+                </p>
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1676,35 +1693,42 @@ export default function Blueprints() {
                   </div>
 
                   {/* 6. Unmistakable Purchase Action Footer */}
-                  <div className="border-t-[2px] border-[#141817] bg-[#EAE3D5]/65 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                    {item.spokeUrl ? (
-                      <Link
-                        to={item.spokeUrl}
-                        data-testid={`spoke-${item.id}`}
-                        className="inline-flex items-center gap-1.5 border-[1.5px] border-[#141817] bg-[#FAF8F3] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#123F38] shadow-[2px_2px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750] transition-colors"
+                  <div className="border-t-[2px] border-[#141817] bg-[#EAE3D5]/65 px-6 py-4 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      {item.spokeUrl ? (
+                        <Link
+                          to={item.spokeUrl}
+                          data-testid={`spoke-${item.id}`}
+                          className="inline-flex items-center gap-1.5 border-[1.5px] border-[#141817] bg-[#FAF8F3] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#123F38] shadow-[2px_2px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750] transition-colors"
+                        >
+                          <span>{item.spokeLabel || 'Full Landing Page'}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      ) : (
+                        <p className="font-sans text-xs text-[#141817]/80 leading-snug max-w-md">
+                          {item.deliveryNote}
+                        </p>
+                      )}
+                      <a
+                        href={item.stripeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`buy-${item.id}`}
+                        className={`inline-flex items-center gap-2 border-[2px] border-[#141817] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
+                          item.highlighted
+                            ? 'bg-[#E5E750] text-[#141817] shadow-[3px_3px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750]'
+                            : 'bg-[#141817] text-[#F2ECE1] hover:bg-[#E5E750] hover:text-[#141817]'
+                        }`}
                       >
-                        <span>{item.spokeLabel || 'Full Landing Page'}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    ) : (
-                      <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#141817]/75">
-                        STRIPE VERIFIED CHECKOUT · INSTANT RECEIPT
-                      </span>
+                        <span>{item.ctaLabel}</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                    {item.spokeUrl && item.deliveryNote && (
+                      <p className="font-sans text-xs text-[#141817]/80 leading-snug">
+                        {item.deliveryNote}
+                      </p>
                     )}
-                    <a
-                      href={item.stripeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid={`buy-${item.id}`}
-                      className={`inline-flex items-center gap-2 border-[2px] border-[#141817] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
-                        item.highlighted
-                          ? 'bg-[#E5E750] text-[#141817] shadow-[3px_3px_0_#141817] hover:bg-[#141817] hover:text-[#E5E750]'
-                          : 'bg-[#141817] text-[#F2ECE1] hover:bg-[#E5E750] hover:text-[#141817]'
-                      }`}
-                    >
-                      <span>{item.ctaLabel}</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
                   </div>
                 </article>
               ))}
