@@ -147,7 +147,7 @@ export const REGISTRY_METADATA = {
     featuredInWork: true,
     featuredInLab: true,
     canonicalDestination: '/cxm_gensort/index.html',
-    caseStudyDestination: '/work?case=gensort',
+    caseStudyDestination: '/work/gensort-studio/',
     liveDestination: '/cxm_gensort/index.html',
     secondaryDestination: '/gensort/',
     canonicalTagIds: [

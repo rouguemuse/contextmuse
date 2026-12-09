@@ -13,6 +13,7 @@ import { PROJECT_EVIDENCE_PLATES } from '@/components/work/workData';
 const COMPANION_PRODUCTS = [
   {
     id: 'gensort',
+    caseUrl: '/work/gensort-studio/',
     category: 'Local-First AI Asset Workbench',
     badge: 'Working Application',
     title: 'GenSort Studio',
@@ -22,6 +23,19 @@ const COMPANION_PRODUCTS = [
     mediaUrl: '/assets/captures/gensort-live.jpg',
     plates: PROJECT_EVIDENCE_PLATES.gensort,
     liveUrl: '/cxm_gensort/index.html',
+    liveLabel: 'Launch App',
+  },
+  {
+    id: 'cleansnap',
+    caseUrl: '/work/cleansnap-studio/',
+    category: 'Image Production',
+    badge: 'Working Application',
+    title: 'CleanSnap Studio',
+    subtitle: 'On-device photo cutouts',
+    summary: 'Remove the background, inspect the cutout, and export a transparent image for your next layout.',
+    mediaUrl: '/assets/images/cleansnap/red-coat-before.webp',
+    plates: null,
+    liveUrl: 'https://bold-oppenheimer.vercel.app/',
     liveLabel: 'Launch App',
   },
   {
@@ -288,6 +302,9 @@ export default function SignalShowcase({ onOpenCaseStudy }) {
 
             {/* 3. Bottom-Aligned CTA Bar */}
             <div className="px-5 sm:px-6 py-3.5 bg-[#141719] border-t border-[#DFDACE]/15 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              {prod.caseUrl ? (
+              <a href={prod.caseUrl} className="inline-flex items-center gap-1.5 bg-[#D9A62E] text-[#141617] px-3.5 py-2 font-bold uppercase tracking-wider hover:bg-[#EDE9E0] transition-colors">Case Study <ArrowRight className="h-3.5 w-3.5" /></a>
+              ) : (
               <button
                 type="button"
                 onClick={() => onOpenCaseStudy(prod.id)}
@@ -296,6 +313,7 @@ export default function SignalShowcase({ onOpenCaseStudy }) {
                 <span>Case Study</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
+              )}
 
               <a
                 href={prod.liveUrl}

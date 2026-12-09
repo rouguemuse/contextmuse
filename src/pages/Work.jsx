@@ -19,6 +19,13 @@ const SECTION_NAV = [
   { num: '04', label: 'Complete 21-Entry Directory', target: '#content-index', accent: '#D9A62E' },
 ];
 
+const PRODUCT_CASES = new Map([
+  ['gensort', '/work/gensort-studio/'],
+  ['gensort-studio', '/work/gensort-studio/'],
+  ['cleansnap', '/work/cleansnap-studio/'],
+  ['cleansnap-studio', '/work/cleansnap-studio/'],
+]);
+
 export default function Work() {
   const room = roomById('work');
   const location = useLocation();
@@ -29,6 +36,11 @@ export default function Work() {
 
   useEffect(() => {
     const requestedCase = searchParams.get('case');
+    const migrated = PRODUCT_CASES.get(requestedCase);
+    if (migrated) {
+      window.location.replace(migrated);
+      return;
+    }
     if (requestedCase && getProjectById(requestedCase)) {
       setOpenProjectId(requestedCase);
     }
@@ -45,6 +57,12 @@ export default function Work() {
       return () => clearTimeout(timer);
     }
   }, [location.pathname, location.hash]);
+
+  const handleOpenCaseStudy = (id) => {
+    const route = PRODUCT_CASES.get(id);
+    if (route) window.location.assign(route);
+    else setOpenProjectId(id);
+  };
 
   const handleCloseCaseStudy = () => {
     setOpenProjectId(null);
@@ -390,7 +408,7 @@ export default function Work() {
         </section>
 
         {/* Section 04: Complete Work, Product & Research Index */}
-        <SecondaryGallery onOpenCaseStudy={(id) => setOpenProjectId(id)} />
+        <SecondaryGallery onOpenCaseStudy={handleOpenCaseStudy} />
 
         {/* Interactive Case Study Walkthrough Modal */}
         {selectedProject && (
