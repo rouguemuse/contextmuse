@@ -7,8 +7,8 @@ figcaption{position:absolute;bottom:16px;left:16px;font-size:12px;color:white;te
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.048em}
 body{background:#090f13}header span,small,.order{color:#bed2dc}.cta{background:#e3f1f7}.cta[aria-disabled=true]{background:#26333b}select{background:#121e26}select,.cta{border-radius:3px}
 @media(max-width:420px){header span{letter-spacing:1px}.line h2{font-size:32px}}
-</style>
-<header><a href="https://www.contextmuse.com/">ContextMuse</a><span>Skins &nbsp; / &nbsp; Collection 01</span></header>
+.choices{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 20px}.choices button{font:inherit;font-size:15px;background:none;border:0;color:#adc0ca;padding:10px 0;cursor:pointer;border-bottom:2px solid transparent}.choices [aria-pressed=true]{color:white;border-color:#fc793b}#example{aspect-ratio:16/9;height:auto;object-fit:cover}#caption{margin:12px 0;color:#fff}#studio{scroll-margin-top:12px}@media(max-width:540px){.choices{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}} </style>
+<header><a href="https://www.contextmuse.com/">ContextMuse</a><span><a href="#studio" style="font:inherit;letter-spacing:1px">Skin gallery ↓</a></span></header>
 <main><article><figure><video src="snow.mp4" poster="track.jpg" muted loop playsinline aria-label="Concept film showing a Christmas wrap on a snowy racetrack, then on the touchscreen"></video><button id="play">Play</button><figcaption>Simulated preview</figcaption></figure>
 <div><small>Tesla Paint Shop &nbsp; / &nbsp; Free download</small><h1>Midnight Snow</h1><p>Christmas lights, ice crystals and a wreath on the hood. An on-screen wrap for your Tesla. No signup required.</p>
 <label for="model">Choose your Tesla</label><select id="model"><option value="">Model, year and trim</option>
@@ -17,7 +17,19 @@ body{background:#090f13}header span,small,.order{color:#bed2dc}.cta{background:#
 <optgroup label="Model S"><option value="S-21">Model S · 2021+ except 2025+ Plaid</option><option value="S-25-P">Model S · 2025+ Plaid</option></optgroup>
 <option value="X-21">Model X · 2021+</option><option value="Cybertruck">Cybertruck</option></select>
 <a class="cta" id="get" aria-disabled="true">Download free PNG</a><p id="hint" aria-live="polite">Check that Toybox → Paint Shop → Wraps is available in your car.</p>
-<details><summary>How to install it</summary><ol><li>Save the original PNG. It looks like separate car panels. If TikTok opens a preview, open this page in your phone’s browser and save the file.</li><li>In the Tesla app (4.59.0 or later), tap Creations → Wrap → Upload and select the PNG. Or put the PNG in a Wraps folder at the top level of a compatible USB drive.</li><li>In the car, choose Toybox → Paint Shop → Wraps.</li></ol><a href="https://github.com/teslamotors/custom-wraps">Tesla’s template and setup guide</a><p class="note">The PNG changes your on-screen car only. Appearance varies by model.</p></details></div></article>
+<details><summary>How to install it</summary><ol><li>Save the original PNG. It looks like separate car panels. If TikTok opens a preview, open this page in your phone’s browser and save the file.</li><li>In the Tesla app (4.59.0 or later), tap Creations → Wrap → Upload and select the PNG. Or put the PNG in a Wraps folder at the top level of a compatible USB drive.</li><li>In the car, choose Toybox → Paint Shop → Wraps.</li></ol><a href="https://github.com/teslamotors/custom-wraps">Tesla’s template and setup guide</a><p class="note">The PNG changes your on-screen car only. Appearance varies by model.</p></details></div></article><section id="studio" aria-label="Skin gallery">
+<small>Concept gallery &nbsp; / &nbsp; 01–04</small>
+<h2>Skins in use</h2>
+<div class="choices" aria-label="Choose a preview" role="group">
+<button aria-pressed="true" data-img="red-thread-alpine.jpg" data-copy="Red Thread · Tesla Paint Shop concept" data-alt="White wolf and crimson thread on a black Model 3 beside an alpine lake">Red Thread</button>
+<button aria-pressed="false" data-img="Tesla-Concept.webp" data-copy="INNcontrol Coils · Tesla Paint Shop concept" data-alt="Navy Model 3 with orange and blue airflow ribbons on a rooftop">Branded Tesla</button>
+<button aria-pressed="false" data-img="INNcontrol-Rooftop.webp" data-copy="INNcontrol Coils · Rooftop desktop wallpaper" data-alt="An illuminated coil unit above the city in the rain">Desktop</button>
+<button aria-pressed="false" data-img="Field-Tech.webp" data-copy="INNcontrol Coils · Field Tech outfit for Minecraft Java, Classic" data-alt="Front and rear views of an original navy pixel suit with an ice blue visor and copper insignia">Game outfit</button>
+</div>
+<img id="example" src="red-thread-alpine.jpg" width="1672" height="941" alt="White wolf and crimson thread on a black Model 3 beside an alpine lake">
+<p id="caption" aria-live="polite">Red Thread · Tesla Paint Shop concept</p>
+<p class="note">Vehicle images are simulations of on-screen designs. The INNcontrol series is a design study across three formats.</p>
+</section>
 <section><small>Tesla Paint Shop &nbsp; / &nbsp; Three designs</small><div class="line"><h2>Night Shift</h2><b>$7.99</b></div><div class="grid"><div><img src="red-thread-alpine.jpg" alt="Red Thread concept preview on a black Tesla beside a mountain lake">Red Thread</div><div><img src="wrap2.jpg" alt="Gold seams on black porcelain">Kintsugi</div><div><img src="wrap3.jpg" alt="Blue and violet jellyfish">Blackwater</div></div>
 <p>Three digital designs in one pack. Includes all 12 layouts listed above. Model 3 previews shown.</p><a class="order" href="mailto:jayme@contextmuse.com?subject=Night%20Shift%20pack%20request&body=Please%20send%20me%20the%20%247.99%20pack%20payment%20link.%20My%20Tesla%20is%20">Request the pack by email ↗</a></section>
 <section><div class="line"><h2>Custom skin</h2><b>$29</b></div><p>For Tesla Paint Shop. Send your artwork or describe your idea. Include your model, year and trim. One design, one vehicle layout and one revision. We’ll confirm timing before payment.</p><a class="order" href="mailto:jayme@contextmuse.com?subject=Custom%20Tesla%20skin&body=Model%2C%20year%20and%20trim%3A%20%0AWhat%20I%20want%3A%20">Request a custom skin ↗</a>
@@ -27,4 +39,6 @@ body{background:#090f13}header span,small,.order{color:#bed2dc}.cta{background:#
 const $=id=>document.getElementById(id),m=$('model'),a=$('get'),v=document.querySelector('video'),b=$('play'),hint=$('hint'),original=hint.textContent;
 function change(){let id=m.value,file='MidnightSnow_'+id+'.png';a.setAttribute('aria-disabled',String(!id));if(id){a.href='files/'+file;a.download=file}else{a.removeAttribute('href');a.removeAttribute('download')}hint.textContent=id?'Save the flat panel image as a PNG. Keep its original size.':original}
 m.onchange=change;window.onpageshow=change;change();v.onplay=()=>b.textContent='Pause';v.onpause=()=>b.textContent='Play';b.onclick=()=>v.paused?v.play():v.pause();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})
+const previews=document.querySelectorAll('.choices button');for(const button of previews)button.onclick=()=>{for(const other of previews)other.setAttribute('aria-pressed',String(other===button));$('example').src=button.dataset.img;$('example').alt=button.dataset.alt;$('caption').textContent=button.dataset.copy}
 </script></html>
+
