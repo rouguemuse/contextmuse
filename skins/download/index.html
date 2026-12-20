@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Night Shift · ContextMuse</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#090c11;color:ivory;font:16px/1.6 system-ui;min-height:100svh;display:grid;place-items:center}main{width:min(92%,670px);text-align:center;padding:42px 0}small{font-size:11px;letter-spacing:.36em}h1{font:normal clamp(58px,12vw,98px)/1 Georgia;letter-spacing:-.05em;margin:24px 0}img{width:100%;max-height:35vh;object-fit:cover;border-radius:6px}p{color:#c4ccd5}a{color:inherit}button,#file{display:inline-block;text-decoration:none;padding:14px 28px;background:ivory;color:#101419;border:0;border-radius:3px;font:inherit;cursor:pointer}button:hover,#file:hover{background:#ffd597}[hidden]{display:none!important}footer{margin-top:36px;font-size:14px;color:#adb7c3}</style></head>
+<body><main><small>CONTEXTMUSE</small><h1>Night Shift</h1><img src="../red-thread-alpine.jpg" alt="Red Thread wrap preview"><p id="state" role="status">Confirming your payment…</p><a id="file" hidden download="NightShift.zip">Download ZIP · 35 MB</a><button hidden id="retry">Try again</button><footer>Need help? <a href="mailto:jayme@contextmuse.com?subject=Night%20Shift%20download">Contact ContextMuse</a> · <a href="/skins/">Back to skins</a></footer></main>
+<script>
+const state=document.querySelector('#state'),file=document.querySelector('#file'),retry=document.querySelector('#retry'),id=new URLSearchParams(location.hash.slice(1)).get('session')
+async function start(){
+ retry.hidden=true
+ if(!/^cs_live_[a-zA-Z0-9]{20,180}$/.test(id)){state.textContent='Open the private link from your completed checkout. If you already paid, contact us for help.';return}
+ try{
+ let key
+ state.textContent='Confirming your payment…'
+ for(let i=0;i<18;i++){
+ const r=await fetch('/api/night-shift/',{method:'POST',headers:{'X-Night-Shift':'download'},body:id,cache:'no-store'})
+ if(r.status===200){key=(await r.json()).key;break}
+ if(r.status!==202&&r.status!==503)throw Error()
+ await new Promise(done=>setTimeout(done,Math.min(4500,1100+i*350)))
+ }
+ if(!key)throw Error()
+ const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(key),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ const all=new Uint8Array(35317035)
+ let next=0,done=0
+ async function worker(){while(next<12){const j=next++;const r=await fetch('./pack-v1/'+j+'.bin');if(!r.ok)throw Error();const a=new Uint8Array(await r.arrayBuffer());if(a.length!==Math.min(3000000,all.length-j*3000000))throw Error();all.set(a,j*3000000);state.textContent='Preparing your ZIP · '+Math.round(++done*100/12)+'%'}}
+ await Promise.all([worker(),worker(),worker()])
+ const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.subarray(0,12)},k,all.subarray(12))
+ file.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));file.hidden=false
+ state.textContent='Your pack is ready. If the download didn’t start, use the button below. Open Start-Here.txt inside the ZIP. Keep this page link private for repeat downloads.'
+ file.click()
+ }catch{state.textContent='Your download isn’t ready yet. Retry here or email us with your receipt. Please don’t pay again.';retry.hidden=false}
+}
+retry.onclick=start;start()
+</script></body></html>
