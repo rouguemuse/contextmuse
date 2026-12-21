@@ -2,7 +2,7 @@
  * Contest Atlas — directory.js
  * Curated Global Directory of Verified Literary Contests, Flash Prizes,
  * Nonfiction Awards, Top Journals, and Fellowships.
- * Last Automated Sync: 2026-12-14T20:12:17.967Z
+ * Last Automated Sync: 2026-12-21T11:21:11.234Z
  */
 
 window.CONTEST_DIRECTORY = [
