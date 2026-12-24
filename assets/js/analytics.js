@@ -83,14 +83,20 @@
         }
     }
 
+    // Keep GenSort marketing analytics separate from the rest of Context & Muse.
+    var clarityPath = normalizePathname(window.location.pathname);
+    var clarityProjectId = (clarityPath === '/gensort/' || clarityPath === '/gensort/index.html')
+        ? 'zy8tr216cm' : 'zaubakunby';
+
     function ensureClarityLoaded() {
+        if (clarityPath.indexOf('/cxm_gensort/') === 0) return;
         if (getStoredConsent() !== 'granted') return;
-        if (!document.querySelector('script[src*="clarity.ms/tag/zaubakunby"]')) {
+        if (!document.querySelector('script[src*="clarity.ms/tag/' + clarityProjectId + '"]')) {
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
                 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "zaubakunby");
+            })(window, document, "clarity", "script", clarityProjectId);
         }
         if (typeof window.clarity === 'function') {
             try {
@@ -145,10 +151,10 @@
 
     var CM_Analytics = {
         measurementId: 'G-MVV7WNL42L',
-        clarityProjectId: 'zaubakunby',
+        clarityProjectId: clarityProjectId,
         config: {
             ga4MeasurementId: 'G-MVV7WNL42L',
-            clarityProjectId: 'zaubakunby',
+            clarityProjectId: clarityProjectId,
             vercelAnalytics: true,
             gtmContainerId: window.CM_GTM_CONTAINER_ID || null,
             sentryDsn: window.CM_SENTRY_DSN || null
