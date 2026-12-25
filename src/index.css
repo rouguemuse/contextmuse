@@ -185,3 +185,43 @@
 @media(max-width:1000px){.studio-layout{display:block}.studio-intro{gap:2rem}.studio-intro h1{font-size:clamp(2.4rem,9vw,5rem)}.studio-line{max-width:52ch}.studio-room{gap:1rem}.studio-note{display:none}}
 @media(max-width:600px){.studio-intro{padding:1.6rem 1.2rem 1.9rem;gap:1.45rem}.studio-kicker{font-size:10px;letter-spacing:.055em}.studio-intro h1{font-size:10.5vw}.studio-line{font-size:15px;margin:1rem 0 1.2rem}.studio-actions{font-size:13px;gap:1rem}.studio-actions a:first-child{padding:.8rem;gap:.4rem}.studio-price{font-size:10.5px}.studio-room{padding:1rem;gap:.8rem}.studio-room>svg{width:38px}.studio-room p{font-size:12px;margin-top:5px}.studio-room h2{font-size:clamp(17px,5vw,24px)}}
 @media(prefers-reduced-motion:reduce){.studio-room>svg{transition:none!important;transform:none!important}}
+
+/* Studio positioning and project reader */
+.studio-intro h1{font-size:clamp(2.4rem,4.6vw,7.6rem)}
+.studio-intro h1 em{font-size:1.08em}
+.studio-intro .studio-line{max-width:41ch}
+.studio-proof{background:#f2eee4;color:#202628;padding:clamp(50px,6vw,100px) max(5vw,(100vw - 1370px)/2)}
+.studio-proof .studio-kicker{color:#77511c;font-size:11px}
+.proof-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.proof-heading :is(h1,h2){font:750 clamp(40px,4.6vw,88px)/1.07 Archivo,Arial,sans-serif;letter-spacing:-.055em;margin-top:12px}
+.proof-heading em{font:italic 400 1.05em Georgia,serif;color:#17504a}
+.proof-heading a,.proof-open,.work-studies a,.work-studies button{font:600 15px Archivo,Arial,sans-serif;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.proof-picker{display:flex;align-items:stretch;flex-wrap:wrap;border-block:1px solid #20262838;margin:34px 0;gap:0 2vw}
+.proof-picker button{padding:16px 0;background:none;color:#515c5a;font-weight:600;font-size:15px;text-align:left}
+.proof-picker small{font:500 11px monospace;color:#77603b;margin-right:5px}
+.proof-picker button[aria-pressed=true]{color:#144a45;box-shadow:inset 0 -3px #17504a}
+.proof-picker button:hover,.proof-open:hover{color:#805411}
+.proof-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6vw;align-items:center}
+.proof-image-link{display:block;overflow:hidden}
+.proof-image-link img{height:auto;display:block;width:100%;aspect-ratio:1.5;object-fit:cover;object-position:top;transition:transform .45s}
+@media(prefers-reduced-motion:no-preference){.proof-image-link:hover img{transform:scale(1.03)}}
+.proof-spread h3,.work-demos h2{font:750 clamp(30px,3.2vw,56px)/1.06 Archivo,Arial,sans-serif;letter-spacing:-.046em;margin:14px 0;text-wrap:balance}
+.proof-spread p:not(.studio-kicker){font-size:clamp(16px,1.25vw,21px);line-height:1.55;max-width:45ch;margin-bottom:26px}
+.work-edition .studio-proof{margin:0;padding:0;color:#ede9e0;background:none}
+.work-edition .studio-kicker,.work-edition .proof-heading em,.work-edition .proof-picker small,.work-edition .proof-open,.work-edition .proof-picker button:hover{color:#efbf5d}
+.work-edition .proof-picker{border-color:#ede9e059}
+.work-edition .proof-picker button{color:#ced6d0}
+.work-edition .proof-picker button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px #efbf5d}
+.work-studies{display:flex;gap:20px 32px;flex-wrap:wrap;padding-block:30px;border-block:1px solid #ede9e040}
+.work-studies a:hover,.work-studies button:hover{color:#efbf5d}
+.work-demos>details>summary{font-size:clamp(17px,1.5vw,24px);padding-block:22px;border-top:1px solid #ede9e040;cursor:pointer}
+.work-demos>details[open]>summary{color:#efbf5d}
+.work-demos>details[open]{padding-bottom:36px}
+@media(max-width:1000px){.studio-intro h1{font-size:clamp(40px,8.4vw,74px)}.studio-intro .studio-line{max-width:56ch}}
+@media(max-width:760px){
+.studio-proof{padding:42px 5vw}.proof-spread{grid-template-columns:1fr;gap:24px}
+.proof-picker{gap:0;margin:24px 0}.proof-picker button{display:flex;align-items:center;gap:6px;font-size:13px;padding:12px 0;width:100%;justify-content:flex-start;border-bottom:1px solid #a79d892f}
+.proof-picker button[aria-pressed=true]{box-shadow:none}.proof-picker button[aria-pressed=true]:after{content:"●";margin-left:auto}
+.work-studies{display:grid;gap:20px;text-align:left}.work-studies button{text-align:left}
+.studio-intro h1{font-size:clamp(37px,10.7vw,64px)}.studio-intro .studio-kicker{font-size:10px;letter-spacing:.03em}
+}

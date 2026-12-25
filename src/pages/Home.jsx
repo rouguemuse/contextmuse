@@ -1,3 +1,4 @@
+import StudioSelection from '@/components/work/StudioSelection';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import SiteHeader from '@/components/site/SiteHeader';
@@ -23,7 +24,7 @@ export default function Home() {
       <main className="flex-1 flex flex-col">
         {/* Primary Split-Screen Architecture: Editorial Hero + Connected 2×2 Room Quadrants */}
         <section className="relative flex-1 flex flex-col w-full bg-ink">
-          <div className="flex-1 grid grid-cols-1 xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] 2xl:grid-cols-[minmax(520px,0.82fr)_minmax(0,1.18fr)] xl:items-stretch min-h-[560px] xl:min-h-[640px]">
+          <div className="studio-layout">
             {/* Left Column: Editorial Statement, CTAs, Signals */}
             <div className="flex flex-col border-b xl:border-b-0 xl:border-r border-[#DFDACE]/15 bg-ink">
               <HeroPanel />
@@ -39,6 +40,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <StudioSelection home />
       </main>
 
       <PageAnnotationOverlay />

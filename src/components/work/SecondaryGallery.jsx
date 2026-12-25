@@ -116,16 +116,16 @@ export default function SecondaryGallery({ onOpenCaseStudy }) {
         <div className="space-y-1.5 max-w-3xl">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D9A62E] font-bold">
             <span className="inline-block h-2 w-2 bg-[#D9A62E]" />
-            <span>04 / Unified Content Registry &amp; Relationship Index</span>
+            <span>Project archive</span>
           </div>
           <h2
             id="content-index-heading"
             className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#EDE9E0]"
           >
-            Complete Work, Product &amp; Research Index
+            All projects
           </h2>
           <p className="text-xs sm:text-sm text-[#DFDACE]/75 leading-relaxed">
-            A structured directory of {PUBLIC_REGISTRY.length} public client systems, standalone software products, interactive instruments, R&amp;D experiments, and architectural studies. Select any row to inspect details, authentic 16:10 previews, and connected work.
+            Search {PUBLIC_REGISTRY.length} projects by name or filter by the kind of work you need.
           </p>
         </div>
 

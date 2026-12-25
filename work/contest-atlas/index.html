@@ -1,34 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en"><head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVV7WNL42L"></script>
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-MVV7WNL42L"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-MVV7WNL42L');
     </script>
-    <script src="/assets/js/analytics.js" defer></script>
+    <script src="/assets/js/analytics.js" defer=""></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contest Atlas · Submission Rules Architecture | Context &amp; Muse</title>
-    <meta name="description" content="Systems architecture case study on Contest Atlas: modeling complex literary submission guidelines into a deterministic, explainable rule evaluation engine.">
+    <title>Contest Atlas · Product in development | Context &amp; Muse</title>
+    <meta name="description" content="A contest can be a perfect match for a story and still exclude it on word count, publication history or format. The hard part is finding that out before paying the fee.">
     <link rel="canonical" href="https://www.contextmuse.com/work/contest-atlas/">
     <link rel="icon" type="image/svg+xml" href="/assets/images/contextmuse_logo.svg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Contest Atlas · Submission Rules Architecture | Context &amp; Muse">
-    <meta property="og:description" content="Explainable eligibility rules engine, deadline tracking, and manuscript-contest schema mapping.">
+    <meta property="og:title" content="Contest Atlas · Product in development | Context &amp; Muse">
+    <meta property="og:description" content="A contest can be a perfect match for a story and still exclude it on word count, publication history or format. The hard part is finding that out before paying the fee.">
     <meta property="og:url" content="https://www.contextmuse.com/work/contest-atlas/">
     <meta property="og:image" content="https://www.contextmuse.com/assets/images/contest-atlas-hero.webp">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contest Atlas · Submission Rules Architecture | Context &amp; Muse">
-    <meta name="twitter:description" content="Explainable eligibility rules engine, deadline tracking, and manuscript-contest schema mapping.">
+    <meta name="twitter:title" content="Contest Atlas · Product in development | Context &amp; Muse">
+    <meta name="twitter:description" content="A contest can be a perfect match for a story and still exclude it on word count, publication history or format. The hard part is finding that out before paying the fee.">
     <meta name="twitter:image" content="https://www.contextmuse.com/assets/images/contest-atlas-hero.webp">
 
     <!-- JSON-LD Schema -->
@@ -54,172 +53,20 @@
 
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=4.4">
 <link rel="stylesheet" href="/assets/css/four-rooms.css">
-</head>
-<body class="fr-page ">
+<link rel="stylesheet" href="/assets/css/edition.css"></head>
+<body class="fr-page edition">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Navigation -->
     <div class="fr-head" role="banner"><div class="fr-inner"><a class="fr-logo" href="/">contextmuse</a><nav aria-label="Four Rooms"><a href="/build/"><small>01</small>Custom Build</a><a href="/blueprints/"><small>02</small>Blueprints</a><a href="/work/"><small>03</small>Selected Work</a><a href="/lab/"><small>04</small>The Lab</a><a href="/method/">Pricing</a></nav><a class="fr-start" href="/build/">Start a project ↗</a></div></div>
-    <main id="main-content">
-        <!-- Header -->
-        <header class="fr-hero cs-header">
-            <div class="container">
-                <div class="cs-meta-strip">
-                    <span class="cs-meta-tag status-dev">● In Active Development</span>
-                    <span class="cs-meta-tag">Systems Architecture &amp; Rules Logic</span>
-                    <span class="cs-meta-tag">Compliance &amp; Verification</span>
-                    <span>Owned Product Concept</span>
-                </div>
-                <h1 class="cs-headline">Which contests are worth entering?</h1>
-                <p class="cs-lead">
-                    How Context &amp; Muse engineered the data schema and deterministic rules evaluation architecture for Contest Atlas—translating complex literary contest guidelines, eligibility constraints, and fee models into verified compliance trees.
-                </p>
-                <div class="cs-spec-grid">
-                    <div class="cs-spec-item">
-                        <span class="cs-spec-label">Domain</span>
-                        <span class="cs-spec-value">Rules Engines / Decision Logic / Publishing</span>
-                    </div>
-                    <div class="cs-spec-item">
-                        <span class="cs-spec-label">Core Challenge</span>
-                        <span class="cs-spec-value">High rate of accidental disqualification due to hidden criteria</span>
-                    </div>
-                    <div class="cs-spec-item">
-                        <span class="cs-spec-label">Architecture</span>
-                        <span class="cs-spec-value">Deterministic rule evaluation &amp; explainable pass/fail trees</span>
-                    </div>
-                    <div class="cs-spec-item">
-                        <span class="cs-spec-label">Status</span>
-                        <span class="cs-spec-value">Active Core Development &bull; Architecture Phase</span>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Preview Hero Visual -->
-        <div class="container">
-            <div class="cs-hero-preview">
-                <img src="/assets/images/contest-atlas-cover.webp" alt="Contest Atlas rules architecture and deterministic eligibility verification tree" width="1300" height="700">
-                <div class="cs-hero-caption">
-                    <span>Fig 4.0: Contest Atlas rules architecture showing Structured Logic Pipeline and explainable pass/fail evaluation layers.</span>
-                    <span>SYSTEM ARCHITECTURE &bull; ACTIVE DEVELOPMENT</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Body Content -->
-        <article class="cs-body-content">
-            <div class="container prose-container">
-                
-                <!-- 01: The Problem -->
-                <section class="cs-section">
-                    <span class="cs-section-num">01 / The Core Friction</span>
-                    <h2>The Complexity of Submission Guidelines</h2>
-                    <p>
-                        Submitting literary manuscripts, fellowship applications, or grant proposals is notoriously error-prone. Guidelines are buried in PDFs or web pages with subtle, easily missed constraints:
-                    </p>
-                    <ul>
-                        <li><strong>Hard Constraints:</strong> Word count limits (exact range vs. ceiling), blind judging requirements (zero identifying metadata anywhere in headers/footers), and prior publication clauses.</li>
-                        <li><strong>Temporal Constraints:</strong> Timezone-dependent closing timestamps, rolling evaluation cycles, and simultaneous submission policies.</li>
-                        <li><strong>Financial &amp; Fee Logic:</strong> Multi-entry discounts, early-bird tiers, and fee waiver prerequisites.</li>
-                    </ul>
-                    <div class="cs-question-box">
-                        <p>
-                            "How do we represent human-written submission rules in a formal schema that can deterministically verify a manuscript before the author pays an entry fee?"
-                        </p>
-                    </div>
-                </section>
-
-                <!-- 02: Rule Schema Architecture -->
-                <section class="cs-section">
-                    <span class="cs-section-num">02 / Schema Design</span>
-                    <h2>Deterministic Rule Schema Architecture</h2>
-                    <p>
-                        Contest Atlas breaks every opportunity into a standardized JSON rule definition containing three distinct evaluation layers:
-                    </p>
-                    
-                    <div class="cs-pipeline">
-                        <div class="cs-pipeline-step">
-                            <div class="cs-step-header">
-                                <span class="cs-step-num">Layer 1</span>
-                            </div>
-                            <div class="cs-step-title">Author Eligibility</div>
-                            <div class="cs-step-desc">Evaluates regional eligibility, career stage, prior publication thresholds, and age or identity parameters.</div>
-                        </div>
-                        <div class="cs-pipeline-step">
-                            <div class="cs-step-header">
-                                <span class="cs-step-num">Layer 2</span>
-                            </div>
-                            <div class="cs-step-title">Document Properties</div>
-                            <div class="cs-step-desc">Validates exact word/page count, format extensions, typography constraints, and blind-reading metadata sanitization.</div>
-                        </div>
-                        <div class="cs-pipeline-step">
-                            <div class="cs-step-header">
-                                <span class="cs-step-num">Layer 3</span>
-                            </div>
-                            <div class="cs-step-title">Policy &amp; Rights</div>
-                            <div class="cs-step-desc">Checks simultaneous submission permissions, previous prize exclusivity, and copyright retention terms.</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 03: Explainability -->
-                <section class="cs-section">
-                    <span class="cs-section-num">03 / System Explainability</span>
-                    <h2>Explainable Pass/Fail Tree</h2>
-                    <p>
-                        A core architectural requirement is <strong>100% Explainability</strong>. When an author tests a manuscript against an opportunity, the system never returns a black-box percentage. It returns an audited breakdown:
-                    </p>
-                    <div class="cs-tradeoff-grid">
-                        <div class="cs-tradeoff-card">
-                            <div class="cs-tradeoff-title">✅ Passed Rules</div>
-                            <div class="cs-tradeoff-body">Exact metric matches (e.g. "Manuscript is 4,250 words; required range is 2,000–5,000 words").</div>
-                        </div>
-                        <div class="cs-tradeoff-card">
-                            <div class="cs-tradeoff-title">⚠️ Fixable Disqualifiers</div>
-                            <div class="cs-tradeoff-body">Actionable adjustments (e.g. "Author name found on page 3 header; blind judging requires complete header removal").</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 04: Roadmap -->
-                <section class="cs-section">
-                    <span class="cs-section-num">04 / Development Roadmap</span>
-                    <h2>Current Status &amp; Future Milestones</h2>
-                    <p>
-                        Contest Atlas is in active core development:
-                    </p>
-                    <ul>
-                        <li><strong>Phase 1 (Complete):</strong> Core rule schema specification and deterministic validation parser.</li>
-                        <li><strong>Phase 2 (In Progress):</strong> Deadline countdown engine with timezone normalization and fee tier alerts.</li>
-                        <li><strong>Phase 3 (Upcoming):</strong> Automated document sanitizer and local manuscript package exporter.</li>
-                    </ul>
-                </section>
-
-                <!-- Next Steps Navigation -->
-                <section class="cs-section" style="margin-bottom: 0;">
-                    <div class="cs-next-nav">
-                        <a href="/work/lone-wolf-dumpsters/" class="cs-nav-card">
-                            <div class="cs-nav-eyebrow">Next Case Study</div>
-                            <div class="cs-nav-title">Lone Wolf Dumpsters &rarr;</div>
-                            <div class="cs-nav-desc">48-market commercial platform, sizing engine, and differentiated intake.</div>
-                        </a>
-                        <a href="/work/client-opportunity-engine/" class="cs-nav-card">
-                            <div class="cs-nav-eyebrow">Previous Case Study</div>
-                            <div class="cs-nav-title">Client Opportunity Engine &rarr;</div>
-                            <div class="cs-nav-desc">Lead qualification, decision support, and prototype generation.</div>
-                        </a>
-                    </div>
-                </section>
-
-            </div>
-        </article>
-    </main>
+    <main id="main-content" class="ed-main ed-story"><div class="ed-band"><a href="/work/">← Selected work</a><span>08 / 11</span></div><section class="ed-lead"><div><div class="ed-kicker">Product in development · Publishing</div><h1 id="project">Contest Atlas</h1><h2>Can I enter this manuscript?</h2><p>A contest can be a perfect match for a story and still exclude it on word count, publication history or format. The hard part is finding that out before paying the fee.</p><div class="ed-actions" id="live-system"><a class="ed-link" href="/lab/">See more tools <span aria-hidden="true">↗</span></a></div></div><figure><a class="ed-image" href="/assets/images/contest-atlas-cover.webp" target="_blank" rel="noopener" aria-label="Open full image of Contest Atlas"><img src="/assets/images/contest-atlas-cover.webp" alt="Contest Atlas rules architecture and deterministic eligibility verification tree" decoding="async"></a><figcaption>A working model for comparing a manuscript with submission rules.</figcaption></figure></section><section class="ed-rows"><div><div class="ed-kicker">Design decisions</div></div><div><article><small>01</small><div><h3>Split the guidelines into questions</h3><p>Word limits, fees and eligibility become separate checks. A reader can see which rule changes the answer.</p></div></article><article><small>02</small><div><h3>Explain the result</h3><p>A rejected match needs a reason. The design keeps the relevant condition beside the result so a writer can check it against the original guidelines.</p></div></article><article><small>03</small><div><h3>Leave room for ambiguity</h3><p>Some rules require an editor’s judgment. Those cases belong in a review queue. Deadline alerts and package export are planned work.</p></div></article></div></section><a class="ed-next" href="/restaurant-builds/comedy-venue/"><div class="ed-kicker">Next study</div><strong>Comedy club ↗</strong></a><div class="ed-invite"><div><div class="ed-kicker">Custom commissions</div><h2>Have a problem <em>like this?</em></h2></div><a class="ed-link" href="/build/">Tell me about it <span aria-hidden="true">↗</span></a></div></main>
     <!-- Footer -->
         <footer class="fr-foot"><div class="fr-inner"><a href="/build/">Have a custom project in mind? ↗</a><nav aria-label="Studio links"><a href="/method/">Process &amp; pricing</a><a href="/about/">About Jayme</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
     
-    <script src="/assets/js/whatsapp.js" defer></script>
-</body>
-</html>
+    <script src="/assets/js/whatsapp.js" defer=""></script>
+
+
+</body></html>

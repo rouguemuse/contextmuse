@@ -57,8 +57,8 @@ export const SPA_ROUTE_SEO = {
     canonical: 'https://www.contextmuse.com/',
     ogType: 'website',
     ogImage: 'https://www.contextmuse.com/og/context-muse-home-v3.jpg',
-    h1: 'Websites & tools built to fit.',
-    lead: 'I design and build custom websites, quoting systems and software around the way your business works.',
+    h1: 'What happens after the click?',
+    lead: 'I’m Jayme Volstad. I build custom websites and software around the questions your customers ask and the work your team does by hand.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [BASE_ORGANIZATION_NODE, BASE_WEBSITE_NODE],
@@ -74,8 +74,8 @@ export const SPA_ROUTE_SEO = {
     ogType: 'website',
     ogImage: 'https://www.contextmuse.com/og/context-muse-home-v3.jpg',
     preloadImage: '/assets/captures/wolfridge-live.jpg',
-    h1: 'The Work.',
-    lead: 'Completed client builds, original digital products, civic initiatives, and applied systems research—demonstrating how visual design, user experience, and custom engineering work together.',
+    h1: 'Selected work.',
+    lead: 'Explore websites, tools and interactive projects through the decisions behind them.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [

@@ -1,8 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en"><head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MVV7WNL42L"></script>
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-MVV7WNL42L"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -10,7 +9,7 @@
 
       gtag('config', 'G-MVV7WNL42L');
     </script>
-    <script src="/assets/js/analytics.js" defer></script>
+    <script src="/assets/js/analytics.js" defer=""></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,8 +33,8 @@
 
     <!-- Fonts & CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=4.4">
     
     <style>
@@ -259,8 +258,8 @@
     </script>
     <link rel="stylesheet" href="/assets/css/v2-shell.css">
 <link rel="stylesheet" href="/assets/css/four-rooms.css">
-</head>
-<body class="cm-v2-shell-page cm-v2-signal-surface">
+<link rel="stylesheet" href="/assets/css/edition.css"></head>
+<body class="cm-v2-shell-page cm-v2-signal-surface edition">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div class="fr-head" role="banner"><div class="fr-inner"><a class="fr-logo" href="/">contextmuse</a><nav aria-label="Four Rooms"><a href="/build/"><small>01</small>Custom Build</a><a href="/blueprints/"><small>02</small>Blueprints</a><a href="/work/"><small>03</small>Selected Work</a><a href="/lab/"><small>04</small>The Lab</a><a href="/method/">Pricing</a></nav><a class="fr-start" href="/build/">Start a project ↗</a></div></div>
@@ -268,7 +267,7 @@
         <div class="cm-v2-subbar-inner">
             <a href="/signal/" class="cm-v2-subbar-brand">
                 <span class="cm-v2-subbar-dot" aria-hidden="true"></span>
-                <span>Signal &bull; Restaurant Operational Intelligence</span>
+                <span>Signal • Restaurant Operational Intelligence</span>
             </a>
             <div class="cm-v2-subbar-links">
                 <a href="/signal/" class="cm-v2-subbar-link">Overview</a>
@@ -277,22 +276,14 @@
                 <a href="/signal/sample-reports/" class="cm-v2-subbar-link">Sample Reports</a>
                 <a href="/signal/export-instructions/" class="cm-v2-subbar-link">Export Guide</a>
                 <a href="/signal/restaurant-data-partner/" class="cm-v2-subbar-link">Data Partner Pilot</a>
-                <a href="/signal/intake/" class="cm-v2-subbar-cta" aria-current="page">Submit Exports &rarr;</a>
+                <a href="/signal/intake/" class="cm-v2-subbar-cta" aria-current="page">Submit Exports →</a>
             </div>
         </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" class="ed-main">
         <!-- Hero -->
-        <header class="intake-hero">
-            <div class="container">
-                <span class="intake-eyebrow">Signal Intake Flow</span>
-                <h1 class="intake-title">Bring me the mess.</h1>
-                <p class="intake-sub">
-                    Choose what you have right now. Whether you have messy exports ready to analyze, a known issue without reports, or just need help figuring out where to start.
-                </p>
-            </div>
-        </header>
+        <section class="ed-lead ed-intro ed-plain"><div><div class="ed-kicker">Signal · Intake</div><h1>Start with the data you have.</h1><p>Choose the path that matches your files. If you’re still gathering exports, the guide shows where to find them.</p><div class="ed-actions"><a class="ed-link" href="/signal/export-instructions/">Read the export guide <span aria-hidden="true">↗</span></a></div></div></section>
 
         <section class="intake-section">
             <div class="container intake-container">
@@ -332,7 +323,7 @@
                         Upload your raw exports. Accepted formats: `.csv`, `.xlsx`, `.pdf`, `.json`, or `.zip`.
                     </p>
 
-                    <form id="signal-b1-form" data-signal-intake action="/api/lead/" method="POST">
+                    <form id="signal-b1-form" data-signal-intake="" action="/api/lead/" method="POST">
                         <input type="hidden" name="form_id" value="signal-branch-1">
                         <input type="hidden" name="source_page" value="/signal/intake/">
                         <input type="hidden" name="form_source" value="/signal/intake/">
@@ -343,18 +334,18 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                             <div class="form-group">
                                 <label class="form-label" for="b1-name">Name</label>
-                                <input type="text" id="b1-name" name="name" class="form-input" required placeholder="Your full name">
+                                <input type="text" id="b1-name" name="name" class="form-input" required="" placeholder="Your full name">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="b1-email">Email Address</label>
-                                <input type="email" id="b1-email" name="email" class="form-input" required placeholder="name@business.com">
+                                <input type="email" id="b1-email" name="email" class="form-input" required="" placeholder="name@business.com">
                             </div>
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                             <div class="form-group">
                                 <label class="form-label" for="b1-business">Business Name &amp; Location</label>
-                                <input type="text" id="b1-business" name="business" class="form-input" required placeholder="e.g. Austin Smokehouse">
+                                <input type="text" id="b1-business" name="business" class="form-input" required="" placeholder="e.g. Austin Smokehouse">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="b1-system">Primary POS / Operating Software</label>
@@ -364,7 +355,7 @@
 
                         <div class="form-group">
                             <label class="form-label" for="b1-concern">What is the main problem or money leak you want us to look at?</label>
-                            <textarea id="b1-concern" name="concern" rows="4" class="form-textarea" required placeholder="Describe what feels off: check average discrepancies, labor timing spikes, unexplained void patterns, modifier waste..."></textarea>
+                            <textarea id="b1-concern" name="concern" rows="4" class="form-textarea" required="" placeholder="Describe what feels off: check average discrepancies, labor timing spikes, unexplained void patterns, modifier waste..."></textarea>
                         </div>
 
                         <div class="form-group">
@@ -386,10 +377,10 @@
                             </details>
 
                             <div class="file-dropzone" onclick="document.getElementById('b1-files').click()">
-                                <input type="file" id="b1-files" name="files" multiple style="display:none" onchange="handleFileSelect(this)">
+                                <input type="file" id="b1-files" name="files" multiple="" style="display:none" onchange="handleFileSelect(this)">
                                 <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">📂</div>
                                 <div style="font-family: var(--font-mono); font-size: 12px; font-weight: bold; color: var(--accent-teal); margin-bottom: 0.25rem;" id="dropzone-text">Click to choose files or drop them here</div>
-                                <div style="font-size: 11px; color: var(--text-secondary);">CSV, ZIP, XLSX, PDF up to 25MB &bull; Multiple files welcome</div>
+                                <div style="font-size: 11px; color: var(--text-secondary);">CSV, ZIP, XLSX, PDF up to 25MB • Multiple files welcome</div>
                             </div>
                             <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
                                 <span>🔒 <strong>Where your files go:</strong> Encrypted HTTPS upload directly to Jayme Volstad for confidential review. Never shared or sold.</span>
@@ -398,16 +389,16 @@
                         </div>
 
                         <div class="reassurance-check">
-                            <input type="checkbox" id="b1-reassurance" name="reassurance_review_requested" value="yes" checked>
+                            <input type="checkbox" id="b1-reassurance" name="reassurance_review_requested" value="yes" checked="">
                             <label for="b1-reassurance" class="reassurance-label">
-                                <strong>Reassurance Review:</strong> I'm not entirely sure these are the right reports &mdash; review what I uploaded and tell me what else you need before proceeding.
+                                <strong>Reassurance Review:</strong> I'm not entirely sure these are the right reports — review what I uploaded and tell me what else you need before proceeding.
                             </label>
                         </div>
 
-                        <button type="submit" class="btn-submit">Submit for Signal Diagnostic Review &rarr;</button>
+                        <button type="submit" class="btn-submit">Submit for Signal Diagnostic Review →</button>
                     </form>
                     <div id="b1-success" style="display:none; background: rgba(15,118,110,0.08); border: 1px solid var(--accent-teal); padding: 1.5rem; border-radius: 6px; margin-top: 1rem; color: var(--text-primary); text-align: left; font-size: 14px; line-height: 1.6;">
-                        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem;">SUBMISSION RECORDED &bull; FILES DELIVERED</div>
+                        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem;">SUBMISSION RECORDED • FILES DELIVERED</div>
                         <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--text-primary); margin: 0 0 0.5rem 0; font-weight: 500;">Your operational data has been received.</h3>
                         <p style="margin: 0 0 0.75rem 0; color: var(--text-secondary); font-size: 13.5px;">
                             Reference ID: <strong id="b1-sub-id" style="font-family: var(--font-mono); color: var(--forest-deep);"></strong><br>
@@ -442,7 +433,7 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 13.5px; line-height: 1.5;">
                             <div>
                                 <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-teal); font-weight: 700; text-transform: uppercase;">Step 1 — Open Toast Reports</div>
-                                <p style="margin: 0.25rem 0 0.75rem 0; color: var(--text-secondary);">Navigate to: <code>Reports &rarr; Exports</code></p>
+                                <p style="margin: 0.25rem 0 0.75rem 0; color: var(--text-secondary);">Navigate to: <code>Reports → Exports</code></p>
                                 
                                 <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-teal); font-weight: 700; text-transform: uppercase;">Step 2 — Set Date Range</div>
                                 <p style="margin: 0.25rem 0 0.75rem 0; color: var(--text-secondary);">Recommended: <strong>Last 90–120 days</strong></p>
@@ -464,7 +455,7 @@
                         </div>
                     </div>
 
-                    <form id="signal-b2-form" data-signal-intake action="/api/lead/" method="POST">
+                    <form id="signal-b2-form" data-signal-intake="" action="/api/lead/" method="POST">
                         <input type="hidden" name="form_id" value="signal-branch-2">
                         <input type="hidden" name="source_page" value="/signal/intake/">
                         <input type="hidden" name="form_source" value="/signal/intake/">
@@ -475,11 +466,11 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                             <div class="form-group">
                                 <label class="form-label" for="b2-name">Name</label>
-                                <input type="text" id="b2-name" name="name" class="form-input" required placeholder="Your full name">
+                                <input type="text" id="b2-name" name="name" class="form-input" required="" placeholder="Your full name">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="b2-email">Email Address</label>
-                                <input type="email" id="b2-email" name="email" class="form-input" required placeholder="name@business.com">
+                                <input type="email" id="b2-email" name="email" class="form-input" required="" placeholder="name@business.com">
                             </div>
                         </div>
 
@@ -490,10 +481,10 @@
 
                         <div class="form-group">
                             <label class="form-label" for="b2-problem">What problem are you noticing?</label>
-                            <textarea id="b2-problem" name="problem_description" rows="4" class="form-textarea" required placeholder="e.g. Labor feels too high during shoulder hours, food cost doesn't match sales, servers are splitting checks weirdly..."></textarea>
+                            <textarea id="b2-problem" name="problem_description" rows="4" class="form-textarea" required="" placeholder="e.g. Labor feels too high during shoulder hours, food cost doesn't match sales, servers are splitting checks weirdly..."></textarea>
                         </div>
 
-                        <button type="submit" class="btn-submit">Request Custom Scoping Call &rarr;</button>
+                        <button type="submit" class="btn-submit">Request Custom Scoping Call →</button>
                     </form>
                     <div id="b2-success" style="display:none; background: rgba(15,118,110,0.08); border: 1px solid var(--accent-teal); padding: 1.25rem; border-radius: 4px; margin-top: 1rem; color: var(--accent-teal); text-align: center; font-size: 14px;">
                         <strong>Thank you. Your scoping request has been securely recorded.</strong><br>
@@ -512,7 +503,7 @@
                         Not sure where the leak is? Select the symptoms you're experiencing to narrow the focus.
                     </p>
 
-                    <form id="signal-b3-form" data-signal-intake action="/api/lead/" method="POST">
+                    <form id="signal-b3-form" data-signal-intake="" action="/api/lead/" method="POST">
                         <input type="hidden" name="form_id" value="signal-branch-3">
                         <input type="hidden" name="source_page" value="/signal/intake/">
                         <input type="hidden" name="form_source" value="/signal/intake/">
@@ -523,11 +514,11 @@
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
                             <div class="form-group">
                                 <label class="form-label" for="b3-name">Name</label>
-                                <input type="text" id="b3-name" name="name" class="form-input" required placeholder="Your full name">
+                                <input type="text" id="b3-name" name="name" class="form-input" required="" placeholder="Your full name">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="b3-email">Email Address</label>
-                                <input type="email" id="b3-email" name="email" class="form-input" required placeholder="name@business.com">
+                                <input type="email" id="b3-email" name="email" class="form-input" required="" placeholder="name@business.com">
                             </div>
                         </div>
 
@@ -547,7 +538,7 @@
                             <textarea id="b3-context" name="context" rows="4" class="form-textarea" placeholder="Any details about your current setup or operations..."></textarea>
                         </div>
 
-                        <button type="submit" class="btn-submit">Start Initial Mapping Conversation &rarr;</button>
+                        <button type="submit" class="btn-submit">Start Initial Mapping Conversation →</button>
                     </form>
                     <div id="b3-success" style="display:none; background: rgba(15,118,110,0.08); border: 1px solid var(--accent-teal); padding: 1.25rem; border-radius: 4px; margin-top: 1rem; color: var(--accent-teal); text-align: center; font-size: 14px;">
                         <strong>Thank you. Your mapping inquiry has been securely recorded.</strong><br>
@@ -565,9 +556,9 @@
         <div class="cm-v2-footer-inner">
             <div class="cm-v2-footer-left">
                 <span style="color: var(--cm-v2-bone); font-weight: 700;">Context &amp; Muse</span>
-                <span>&bull;</span>
-                <span>Jayme Volstad &middot; Founder-Led Studio &middot; Austin, TX</span>
-                <span>&bull;</span>
+                <span>•</span>
+                <span>Jayme Volstad · Founder-Led Studio · Austin, TX</span>
+                <span>•</span>
                 <a href="mailto:jayme@contextmuse.com" class="cm-v2-mail">jayme@contextmuse.com</a>
             </div>
             <div class="cm-v2-footer-right">
@@ -580,7 +571,7 @@
                 <a href="/website-system-check/">Website Check</a>
                 <a href="/privacy/">Privacy</a>
                 <a href="/terms/">Terms</a>
-                <span style="color: rgba(223, 218, 206, 0.45);">&copy; 2026</span>
+                <span style="color: rgba(223, 218, 206, 0.45);">© 2026</span>
             </div>
         </div>
     </footer>
@@ -785,5 +776,7 @@
             });
         });
     </script>
-</body>
-</html>
+
+
+
+</body></html>
