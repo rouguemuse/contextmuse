@@ -109,10 +109,10 @@ export default function SiteFooter() {
             The Method &amp; Pricing
           </a>
           <a
-            href="/services/quote-lead-systems/"
+            href="/about/"
             className="text-[11px] text-[#DFDACE]/50 hover:text-[#D9A62E] transition-colors"
           >
-            Quote + Lead Systems
+            About Jayme
           </a>
           <a
             href="/privacy/"

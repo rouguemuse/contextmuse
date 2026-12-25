@@ -54,7 +54,7 @@
     },
     {
       "source": "/work-with-me/",
-      "destination": "/services/",
+      "destination": "/build/",
       "permanent": true
     },
     {
@@ -85,6 +85,16 @@
     {
       "source": "/design-intelligence/",
       "destination": "/lab/design-intelligence/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/build/",
+      "permanent": true
+    },
+    {
+      "source": "/proof-of-work/",
+      "destination": "/work/",
       "permanent": true
     }
   ],

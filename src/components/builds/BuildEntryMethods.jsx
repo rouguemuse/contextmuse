@@ -227,10 +227,10 @@ export default function BuildEntryMethods({
           </div>
 
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#23282A] tracking-tight">
-            What would you like to create?
+            What should we build?
           </h2>
           <p className="mt-2 font-sans text-sm sm:text-base text-[#23282A]/80 max-w-2xl leading-relaxed">
-            Tell me what you have in mind, what isn&apos;t working, or what you wish existed. You don&apos;t need to know the technical details.
+            A website, a quoting tool, an interactive experience or something entirely different. Tell me who it’s for and what it should do.
           </p>
 
           {status === 'sent' ? (

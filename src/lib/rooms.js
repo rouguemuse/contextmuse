@@ -9,7 +9,7 @@ export const ROOMS = [
     text: '#23282A',
     transitionType: 'split-assemble',
     foot: 'Tailored websites, tools & software.',
-    blurb: 'Have something designed or built specifically for your needs.',
+    blurb: 'Commission a website, tool or original idea.',
   },
   {
     id: 'blueprints',
@@ -21,7 +21,7 @@ export const ROOMS = [
     text: '#EDE9E0',
     transitionType: 'showroom-unfold',
     foot: 'Ready-made templates, Figma kits & systems.',
-    blurb: 'Ready-made websites, creative tools, and reusable systems.',
+    blurb: 'Shop templates and ready-made tools.',
   },
   {
     id: 'work',
@@ -33,7 +33,7 @@ export const ROOMS = [
     text: '#EDE9E0',
     transitionType: 'shutter-x',
     foot: 'Client builds, case studies & demos.',
-    blurb: 'Explore completed projects, case studies, and demonstrations.',
+    blurb: 'See client projects and case studies.',
   },
   {
     id: 'lab',
@@ -45,7 +45,7 @@ export const ROOMS = [
     text: '#1A1E1F',
     transitionType: 'aperture-y',
     foot: 'Experiments, R&D & live instruments.',
-    blurb: 'Explore experiments, ideas, and unconventional applications.',
+    blurb: 'Try interactive experiments.',
   },
 ];
 

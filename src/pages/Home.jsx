@@ -26,12 +26,12 @@ export default function Home() {
           <div className="flex-1 grid grid-cols-1 xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] 2xl:grid-cols-[minmax(520px,0.82fr)_minmax(0,1.18fr)] xl:items-stretch min-h-[560px] xl:min-h-[640px]">
             {/* Left Column: Editorial Statement, CTAs, Signals */}
             <div className="flex flex-col border-b xl:border-b-0 xl:border-r border-[#DFDACE]/15 bg-ink">
-              <HeroPanel onEnterRoom={pick} />
+              <HeroPanel />
             </div>
 
             {/* Right Column: 2×2 Connected Room Quadrant (stays 2×2 on mobile ≥360px so neighboring colors read together; compact rows <360px) */}
             <div className="w-full h-full bg-[#6F7573]">
-              <div className="grid grid-cols-2 grid-rows-2 max-[359px]:grid-cols-1 max-[359px]:grid-rows-none gap-px bg-[#6F7573] h-full w-full">
+              <div className="studio-rooms">
                 {ROOMS.map((room, i) => (
                   <RoomTile key={room.id} room={room} index={i} onPick={pick} />
                 ))}

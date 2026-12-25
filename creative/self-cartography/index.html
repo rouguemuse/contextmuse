@@ -419,60 +419,18 @@
   "description": "Visual and textual explorations of identity, internal geography, and personal indexing."
 }
     </script>
+<link rel="stylesheet" href="/assets/css/four-rooms.css">
 </head>
-<body>
+<body class="fr-page ">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Navbar -->
     <!-- Navbar -->
-    <nav class="navbar" aria-label="Main Navigation">
-        <div class="container nav-container">
-            <a href="/" class="logo" style="display:flex;align-items:center;gap:9px;">
-                <img src="/assets/images/contextmuse_logo.svg" alt="" aria-hidden="true" style="width:20px;height:20px;flex-shrink:0;display:block;">
-                <span>Context &amp; Muse</span>
-            </a>
-            <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-            </button>
-            <div class="nav-links" id="primary-nav-links">
-                <details class="nav-dropdown" name="nav-dropdowns">
-                    <summary class="nav-link">Work <span class="nav-dropdown-arrow">▾</span></summary>
-                    <div class="nav-dropdown-content">
-                        <a href="/work/" class="nav-dropdown-link">Case Studies</a>
-                        <a href="/systems/client-builds/" class="nav-dropdown-link">Client Builds</a>
-                        <a href="/proof-of-work/" class="nav-dropdown-link">Proof of Work</a>
-                    </div>
-                </details>
-                <details class="nav-dropdown" name="nav-dropdowns">
-                    <summary class="nav-link">Services <span class="nav-dropdown-arrow">▾</span></summary>
-                    <div class="nav-dropdown-content">
-                        <a href="/services/" class="nav-dropdown-link">Ways to Work Together</a>
-                        <a href="/services/quote-lead-systems/" class="nav-dropdown-link">Quote + Lead Systems</a>
-                        <a href="/website-system-check/" class="nav-dropdown-link">Free Website + System Check</a>
-                        <a href="/systems/" class="nav-dropdown-link">Custom Operations Systems</a>
-                        <a href="/restaurant-systems/" class="nav-dropdown-link">Restaurant Systems</a>
-                        <a href="/partners/" class="nav-dropdown-link">Agency Partners</a>
-                    </div>
-                </details>
-                <details class="nav-dropdown" name="nav-dropdowns">
-                    <summary class="nav-link">Products <span class="nav-dropdown-arrow">▾</span></summary>
-                    <div class="nav-dropdown-content">
-                        <a href="/signal/" class="nav-dropdown-link">Signal</a>
-                        <a href="/gensort/" class="nav-dropdown-link">GenSort</a>
-                        </div>
-                </details>
-                <a href="/creative/" class="nav-link">Creative</a>
-                <a href="/about/" class="nav-link">About</a>
-                <a href="/contact/" class="nav-cta btn-magnetic">Start a Project</a>
-            </div>
-        </div>
-    </nav>
+    <div class="fr-head" role="banner"><div class="fr-inner"><a class="fr-logo" href="/">contextmuse</a><nav aria-label="Four Rooms"><a href="/build/"><small>01</small>Custom Build</a><a href="/blueprints/"><small>02</small>Blueprints</a><a href="/work/"><small>03</small>Selected Work</a><a href="/lab/"><small>04</small>The Lab</a><a href="/method/">Pricing</a></nav><a class="fr-start" href="/build/">Start a project ↗</a></div></div>
 
     <main id="main-content">
         <!-- Hero -->
-        <header class="cart-hero">
+        <header class="fr-hero cart-hero">
             <div class="container">
                 <div style="margin-bottom: 1.5rem;">
                     <a href="/#featured-systems" style="font-family: var(--font-mono); font-size: 11px; text-decoration: none; color: var(--accent-teal-bright); font-weight: bold;">&larr; Back to Featured Systems</a>
@@ -673,33 +631,7 @@
     </main>
 
     <!-- ── FOOTER ── -->
-    <footer role="contentinfo">
-        <div class="container footer-container">
-            <div class="footer-logo-area">
-                <a href="/" class="logo">
-                    <img class="brand-mark" src="/assets/images/contextmuse_logo.svg" alt="" aria-hidden="true" style="width:18px;height:18px;">
-                    <span>Context &amp; Muse</span>
-                </a>
-                <p>Applied Systems · Creative Practice · Austin, Texas.</p>
-            </div>
-            <div class="footer-copy">
-                <div style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                    <a href="/services/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Ways to Work Together</a>
-                    <span style="color: var(--border-light);">|</span>
-                    <a href="/systems/client-builds/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Client Builds</a>
-                    <span style="color: var(--border-light);">|</span>
-                    <a href="/proof-of-work/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Proof of Work</a>
-                    <span style="color: var(--border-light);">|</span>
-                    <a href="/partners/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Agency Partners</a>
-                    <span style="color: var(--border-light);">|</span>
-                    <a href="/privacy/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Privacy Policy</a>
-                    <span style="color: var(--border-light);">|</span>
-                    <a href="/terms/" style="font-family: var(--font-mono); font-size: 10px; text-decoration: none; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Terms of Service</a>
-                </div>
-                <p>&copy; 2026 Context &amp; Muse / Jayme Volstad. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <footer class="fr-foot"><div class="fr-inner"><a href="/build/">Have a custom project in mind? ↗</a><nav aria-label="Studio links"><a href="/method/">Process &amp; pricing</a><a href="/about/">About Jayme</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
 
     <!-- Interactive Canvas & Engine Script -->
     <script>
@@ -941,6 +873,6 @@
             draw();
         })();
     </script>
-    <script src="/assets/js/nav.js" defer></script>
+    
 </body>
 </html>

@@ -57,8 +57,8 @@ export const SPA_ROUTE_SEO = {
     canonical: 'https://www.contextmuse.com/',
     ogType: 'website',
     ogImage: 'https://www.contextmuse.com/og/context-muse-home-v3.jpg',
-    h1: 'CONCEPT TO PRODUCT. GIVING IDEAS FORM.',
-    lead: 'Websites, visual identities, digital products, and custom software. Thoughtfully designed, fully realized.',
+    h1: 'Websites & tools built to fit.',
+    lead: 'I design and build custom websites, quoting systems and software around the way your business works.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [BASE_ORGANIZATION_NODE, BASE_WEBSITE_NODE],
