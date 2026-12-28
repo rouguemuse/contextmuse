@@ -78,6 +78,16 @@ export default function Work() {
     <RoomShell room={room} accentBarColor="#D9A62E">
       <div className="work-edition mx-auto w-full max-w-[1380px] min-w-0 px-4 pb-20 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:px-12 space-y-12 font-sans">
         <StudioSelection />
+        <section aria-labelledby="commission-title">
+          <h2 id="commission-title" className="text-2xl font-bold">What would you like to build?</h2>
+          <nav className="work-studies mt-4" aria-label="Start a project">
+            <a href="/build/?service=web">Websites and booking ↗</a>
+            <a href="/build/?service=systems">Software and automation ↗</a>
+            <a href="/build/?service=research">Research and directories ↗</a>
+            <a href="/build/?service=interactive">Interactive experiences ↗</a>
+            <a href="/build/?service=identity">Brand collections ↗</a>
+          </nav>
+        </section>
         <nav className="work-studies" aria-label="More case studies">
           <a href="/work/cleansnap-studio/">CleanSnap Studio ↗</a>
           <a href="/work/website-audit-system/">Website Audit System ↗</a>
@@ -93,6 +103,7 @@ export default function Work() {
           <details><summary>Open Signal and the software collection</summary><SignalShowcase onOpenCaseStudy={handleOpenCaseStudy} /></details>
           <div id="civic-and-research" className="work-studies">
             <button onClick={() => setOpenProjectId('maps-with-teeth')}>Maps With Teeth ↗</button>
+            <button onClick={() => setOpenProjectId('made-of-reasons')}>Made of Reasons ↗</button>
             <a href="/lab/design-intelligence/">Design research ↗</a>
             <a href="/website-system-check/">Try the website check ↗</a>
             <a href="/services/quote-lead-systems/">Commission a quote system ↗</a>
