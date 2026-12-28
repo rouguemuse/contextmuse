@@ -15,7 +15,7 @@ export default function HeroPanel() {
         </div>
         <p className="studio-price">Websites from $2,500 · <Link to="/method">Process &amp; pricing</Link></p>
       </div>
-      <div className="studio-note"><span>Something less conventional?</span> <Link to="/build">Tell me the idea ↗</Link></div>
+      <div className="studio-note"><span>An interactive story or a research tool?</span> <Link to="/build">Tell me the idea ↗</Link></div>
     </section>
   );
 }
