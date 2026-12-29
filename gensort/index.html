@@ -98,16 +98,34 @@ footer{padding:34px 0;flex-wrap:wrap}footer nav{flex-wrap:wrap}
 @media(max-width:860px){.intro p{width:49%}.spread{gap:4%}.bar nav{gap:16px}.credit{display:none}.plans{grid-template-columns:1fr 1fr}.actions{gap:15px}}
 @media(max-width:700px){.bar nav{display:none}.bar{height:66px}.bar .launch{font-size:13px;gap:12px;padding:10px 13px}.brand{font-size:21px}.scene img{position:relative;width:100%;height:auto;display:block;z-index:-2}.scene:after{background:linear-gradient(0deg,#0e0c11 54%,transparent 75%)}.intro{padding:0 0 45px;margin-top:-12vw}.intro p{width:100%}h1{font-size:clamp(46px,11vw,65px);margin:14px 0}.spread{display:block;padding:48px 0}.grid{margin-top:27px}.show,#pricing{padding:45px 0}.tabs button{padding:9px 10px;font-size:13px}.row{align-items:start;flex-direction:column;gap:8px}.actions{margin:24px 0 13px}.actions .launch{padding:12px 15px;gap:14px}.tile:after{top:5px;right:5px;width:17px;height:17px;line-height:17px}.micro{font-size:10px}footer nav{gap:15px}}
 @supports not (inset:0){nav a+a,.actions>*+*,.launch span,.tabs button+button{margin-left:18px}.brand .mark{margin-right:12px}}
+:root{--coal:#190914;--ink:#29091d;--gold:#f5c460}
+body{color:#fff1e1}
+header{background:#250b1d}
+.brand,.intro h1,h2,.plan strong{font-family:Arial,sans-serif;font-weight:750;letter-spacing:-.065em}
+.brand{font-size:32px}.mark,.credit{display:none}
+.scene{background:#320d23}.scene img{width:62%;object-position:center right}
+.scene:after{background:linear-gradient(90deg,#320d23 38%,#320d2390 46%,transparent 61%)}
+.intro{padding:8vw 0}.intro h1{font-size:clamp(58px,7.8vw,145px);line-height:.94}
+.intro h1 em{font-weight:700;font-style:normal;font-size:.74em;letter-spacing:-.055em}
+.intro p{color:#f4ddd9;max-width:390px}
+.launch,.tile span{background:linear-gradient(110deg,#e9a53c,#ffdc87,#e9a644);color:#200717}
+.paper{background:#fff0df}.spread p{color:#573542}
+.tile{border-radius:0}.tile:after{opacity:0}
+.tile[aria-pressed=true]:after{opacity:1;background:transparent;border:solid #ffda74;border-width:0 0 3px 3px;transform:rotate(-45deg);width:18px;height:9px;border-radius:0;content:'';top:14px;right:13px;filter:drop-shadow(0 1px 2px #150711)}
+.tile span{font-weight:bold;font-size:14px}.show .row{align-items:center}
+#zoom{display:block;max-width:940px;margin:auto}#screen{border-radius:0}
+#caption{font-size:18px;color:#ffe4c8}
+@media(max-width:700px){.scene img{width:100%}.scene:after{background:linear-gradient(180deg,transparent 46vw,#320d23 75vw)}.intro{margin-top:-10vw;padding:0 0 44px}.intro h1{font-size:15vw}.brand{font-size:25px}.tile span{font-size:11px}.show .row{align-items:flex-start}}
 </style></head>
 <body>
 <header><div class="wrap bar"><a href="/gensort/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GenSort</a>
 <nav><a href="#try">Try tagging</a><a href="#inside">Inside GenSort</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="launch" href="/cxm_gensort/">Open GenSort <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div></header>
 <main>
-<section class="scene"><img src="/assets/flight.webp" alt="Three similar barn owl photographs laid out for comparison, with the wings-up pose selected">
+<section class="scene"><img src="/assets/poppy-tags.webp" alt="A stack of California poppy prints with gold tabs for poppy, orange and macro">
 <div class="wrap intro"><span class="micro">Bulk image tagging &nbsp; / &nbsp; Context &amp; Muse</span>
-<h1>Find the one.<br><em>Tag the rest.</em></h1>
-<p>You remember the owl with its wings up. The filename is another story. Compare similar shots and tag a whole selection at once, right in your browser.</p>
+<h1>One tag.<br><em>Every shot.</em></h1>
+<p>Select a whole series, tag it once, and find it again by subject, color, or detail. Your images stay on your device.</p>
 <div class="actions"><a class="launch" href="/cxm_gensort/">Open GenSort <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="link" href="#try">Try a sample ↓</a></div>
 <div class="note">Free to sort and tag. Pay only when you export.</div></div>
 <span class="credit">01 &nbsp; / &nbsp; 03 &nbsp;&nbsp; BARN OWL &nbsp; · &nbsp; IN FLIGHT</span></section>
@@ -116,8 +134,9 @@ footer{padding:34px 0;flex-wrap:wrap}footer nav{flex-wrap:wrap}
 <form id="tags"><label for="word" id="count">3 photos selected</label><div class="tagrow"><input id="word" maxlength="32" value="barn owl" required autocomplete="off" aria-label="Tag name"><button id="apply">Apply tag</button></div>
 <p id="result" role="status">Try it here. The sample stays on this page.</p></form><button id="reset">Reset sample</button></div>
 <div id="photos" class="grid" aria-label="Sample photographs"></div></div></section>
-<section class="wrap show" id="inside"><span class="micro">02 &nbsp; / &nbsp; Inside GenSort</span><div class="row"><h2>From folder to shortlist.</h2><div class="tabs" id="views"><button aria-pressed="true" data-view="library">Library</button><button aria-pressed="false" data-view="compare">Compare</button><button aria-pressed="false" data-view="inspector">Details</button><button aria-pressed="false" data-view="search-filter">Filter</button></div></div>
-<a id="zoom" target="_blank" rel="noopener" href="/assets/images/gensort-library.webp"><img id="screen" loading="lazy" width="3200" height="2000" src="/assets/images/gensort-library.webp" alt="GenSort library view"></a>
+<section class="wrap show" id="inside"><span class="micro">02 &nbsp; / &nbsp; Inside GenSort</span><div class="row"><h2>From folder to shortlist.</h2><div class="tabs" id="views"><button aria-pressed="true" data-view="flight">Select</button><button aria-pressed="false" data-view="owl-glass">Tag</button><button aria-pressed="false" data-view="poppy-fan">Find</button></div></div>
+<a id="zoom" href="/assets/flight.webp" target="_blank" rel="noopener"><img id="screen" width="1448" height="1086" loading="lazy" src="/assets/flight.webp" alt="Three owl prints selected from a collection"></a>
+<p id="caption" aria-live="polite">Pick the frames you want to keep together, even across different shoots.</p>
 <div class="actions"><a class="link" href="/cxm_gensort/">Open your own library ↗</a><span class="note">Coming next &nbsp;·&nbsp; Batch preparation for stock submissions.</span></div></section>
 <div class="paper">
 <section id="pricing" class="wrap"><span class="micro">03 &nbsp; / &nbsp; Pricing</span><h2>Pay when you export.</h2><p>Browse, compare and tag for free. Choose a one-time export based on how many images you need.</p>
@@ -138,7 +157,7 @@ names.forEach((name,i)=>{let b=document.createElement('button');b.className='til
 function reset(){chosen.clear();[0,4,8].forEach(i=>chosen.add(i));tags.forEach(t=>t.clear());$('#word').value='barn owl';$('#result').textContent='Try it here. The sample stays on this page.';display()}
 $('#reset').onclick=reset;$('#word').oninput=display;reset();
 $('#tags').onsubmit=e=>{e.preventDefault();let word=$('#word').value.trim();if(!chosen.size||!word)return;chosen.forEach(i=>tags[i].add(word));$('#result').textContent='Applied “'+word+'” to '+chosen.size+' photo'+(chosen.size===1?'':'s')+'.';chosen.clear();$('#word').value=word==='barn owl'?'flight':'';display()};
-let buttons=Array.from(document.querySelectorAll('#views button'));buttons.forEach(b=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',String(b===t)));$('#screen').src=$('#zoom').href='/assets/images/gensort-'+b.dataset.view+'.webp';$('#screen').alt='GenSort '+b.textContent+' view'});
+let buttons=Array.from(document.querySelectorAll('#views button'));buttons.forEach(b=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',String(b===t)));$('#screen').src=$('#zoom').href='/assets/'+b.dataset.view+'.webp';$('#screen').alt=['Three owl prints selected from a collection','Glass owl prints labeled barn owl, wildlife and flight','A fan of California poppy prints'][buttons.indexOf(b)];$('#caption').textContent=['Pick the frames you want to keep together, even across different shoots.','Give the entire selection a tag like “barn owl”. Add “flight” to the shots with open wings.','Search for “poppy” to bring the whole series back together.'][buttons.indexOf(b)]});
 })();
 </script>
 <script src="/assets/js/whatsapp.js" defer></script>
