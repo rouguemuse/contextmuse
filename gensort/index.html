@@ -14,18 +14,18 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/contextmuse_logo.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GenSort | Visual &amp; Digital Asset Organization</title>
-    <meta name="description" content="GenSort turns messy visual and digital asset collections into searchable, comparable libraries without forcing you to reorganize everything by hand.">
+    <title>GenSort | Bulk Image Tagging</title>
+    <meta name="description" content="Select and tag photos in batches, compare similar images and filter a local library in your browser. Try the interactive sample.">
     <link rel="canonical" href="https://www.contextmuse.com/gensort/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.contextmuse.com/gensort/">
-    <meta property="og:title" content="GenSort | Visual &amp; Digital Asset Organization">
+    <meta property="og:title" content="GenSort | Bulk Image Tagging">
     <meta property="og:description" content="GenSort turns messy collections of visual and digital assets into searchable, comparable, structured libraries without forcing you to reorganize everything by hand.">
     <meta property="og:image" content="https://www.contextmuse.com/assets/images/gensort-library.webp">
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="GenSort | Visual &amp; Digital Asset Organization">
+    <meta property="twitter:title" content="GenSort | Bulk Image Tagging">
     <meta property="twitter:description" content="GenSort turns messy collections of visual and digital assets into searchable, comparable, structured libraries without forcing you to reorganize everything by hand.">
     <meta property="twitter:image" content="https://www.contextmuse.com/assets/images/gensort-library.webp">
 
@@ -46,264 +46,100 @@
     }
     </script>
 
-    <!-- Fonts & CSS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=4.4">
-
-    <style>
-        .product-hero {
-            padding: clamp(5rem, 8vw, 7.5rem) 0 4.5rem;
-            background: #FFFFFF;
-            color: var(--text-primary);
-            border-bottom: 1px solid var(--border-light);
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        @media(max-width: 950px) {
-            .product-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-        }
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            background: rgba(45, 212, 191, 0.15);
-            color: var(--accent-teal, #C5A059);
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-top: 1rem;
-        }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-            margin: 3rem 0;
-        }
-        .feature-card {
-            background: #ffffff;
-            border: 1px solid var(--border-light);
-            padding: 2rem;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-        .feature-card:hover {
-            border-color: var(--text-primary);
-        }
-        .feature-title {
-            font-family: var(--font-serif);
-            font-size: 1.3rem;
-            color: var(--text-primary);
-            margin-top: 0;
-            margin-bottom: 0.75rem;
-            font-weight: 500;
-        }
-        .feature-desc {
-            font-family: var(--font-sans);
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            margin: 0;
-        }
-        .workflow-strip {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1.5rem;
-            margin: 3.5rem 0;
-        }
-        @media(max-width: 768px) {
-            .workflow-strip {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-        }
-        .workflow-step {
-            position: relative;
-            text-align: center;
-            background: var(--bg-panel);
-            padding: 1.75rem 1rem;
-            border: 1px solid var(--border-light);
-            border-radius: 6px;
-        }
-        .workflow-num {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--accent-teal);
-            font-weight: 700;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-        .workflow-name {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            color: var(--text-primary);
-            margin: 0;
-            font-weight: 600;
-        }
-        .pricing-section {
-            background: var(--bg-panel, #faf6f0);
-            padding: 5.5rem 0;
-            border-bottom: 1px solid var(--border-light);
-        }
-        .pricing-card {
-            background: #ffffff;
-            border: 1px solid var(--border-light);
-            border-radius: 6px;
-            padding: 2.5rem;
-            max-width: 500px;
-            margin: 2.5rem auto 0;
-            text-align: center;
-            transition: all 0.2s ease;
-        }
-        .pricing-card:hover {
-            border-color: var(--text-primary);
-            box-shadow: 0 12px 32px rgba(16, 33, 29, 0.05);
-        }
-        .price-val {
-            font-family: var(--font-sans);
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin: 1rem 0;
-        }
-        .price-period {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: var(--text-secondary);
-        }
-    </style>
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GenSort | Visual &amp; Digital Asset Organization">
-    <meta name="twitter:description" content="GenSort turns messy collections of visual and digital assets into searchable, comparable, structured libraries without forcing you to reorganize everything by hand.">
-    <meta name="twitter:image" content="https://www.contextmuse.com/assets/images/gensort_comparison.png">
-<link rel="stylesheet" href="/assets/css/four-rooms.css">
-<link rel="stylesheet" href="/assets/css/edition.css"></head>
-<body class="fr-page edition">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <!-- Navbar -->
-    <!-- Navbar -->
-    <div class="fr-head" role="banner"><div class="fr-inner"><a class="fr-logo" href="/">contextmuse</a><nav aria-label="Four Rooms"><a href="/build/"><small>01</small>Custom Build</a><a href="/blueprints/"><small>02</small>Blueprints</a><a href="/work/"><small>03</small>Selected Work</a><a href="/lab/"><small>04</small>The Lab</a><a href="/method/">Pricing</a></nav><a class="fr-start" href="/build/">Start a project ↗</a></div></div>
-
-    <!-- Hero Section -->
-    <section class="ed-lead ed-intro"><div><div class="ed-kicker">Independent software · GenSort</div><h1>Find the files worth keeping.</h1><p>Compare variations side by side, browse by color and export your selection. Sorting is free. You pay when you export.</p><div class="ed-actions"><a class="ed-link" href="/cxm_gensort/">Open GenSort <span aria-hidden="true">↗</span></a><a class="ed-link" href="#pricing">See pricing <span aria-hidden="true">↗</span></a></div></div><figure><img src="/assets/images/gensort-library.webp" alt="GenSort application interface showing populated asset library with local folder hierarchy, tag cloud, and image metadata" decoding="async"></figure></section>
-
-    <!-- Page-Level Jump Navigation -->
-    <nav class="sub-navbar" aria-label="Page Navigation">
-        <div class="container sub-nav-container" style="justify-content: center;">
-            <a href="#main-content" class="sub-nav-link">Workflow</a>
-            <a href="#pricing" class="sub-nav-link">Pricing</a>
-            <a href="#faq" class="sub-nav-link">FAQ</a>
-        </div>
-    </nav>
-
-    <main id="main-content" class="ed-main">
-        <!-- Section I: Workflow -->
-        <section class="ed-rows" id="part-01"><div><div class="ed-kicker">Working with a batch</div></div><div><article><small>01</small><div><h3>Open the folder</h3><p>Browse the files where they are. Use color, date or metadata to narrow a big collection.</p></div></article><article><small>02</small><div><h3>Compare the shortlist</h3><p>Check two versions together and flag the ones worth keeping.</p></div></article><article><small>03</small><div><h3>Export once</h3><p>Choose an export size when the selection is ready. The original files stay in place.</p></div></article></div></section>
-
-        <!-- Section II: Capabilities -->
-        
-
-        <!-- Section II.V: Showcase -->
-        <section class="ed-plates" id="part-03"><figure><img loading="lazy" src="/assets/images/gensort-library.webp" alt="Library view"><figcaption>Browse the library</figcaption></figure><figure><img loading="lazy" src="/assets/images/gensort-compare.webp" alt="Side-by-side comparison"><figcaption>Compare two variations</figcaption></figure><figure><img loading="lazy" src="/assets/images/gensort-inspector.webp" alt="Image inspector"><figcaption>Inspect the file details</figcaption></figure><figure><img loading="lazy" src="/assets/images/gensort-search-filter.webp" alt="Search results"><figcaption>Filter a large batch</figcaption></figure></section>
-
-        <!-- Section III: Pricing -->
-        <section id="pricing" class="pricing-section ed-chapter"><div class="ed-rail"><div class="ed-kicker">04 / Independent software</div><h2 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--text-primary); font-weight: 500;">Pay when you export.</h2></div>
-            <div class="container">
-                <div style="text-align: center; margin-bottom: 2.5rem;">
-                    
-                    
-                    <p style="font-size: 1rem; color: var(--text-secondary); margin-top: 0.5rem; max-width: 550px; margin-left: auto; margin-right: auto;">
-                        Scan, tag, filter, compare, and organize your generation libraries entirely free in your browser. Pay a single flat fee per export batch.
-                    </p>
-                </div>
-
-                <!-- Export Pricing Grid -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; max-width: 900px; margin: 0 auto 2.5rem;">
-                    <div style="background: var(--bg-paper); border: 1px solid var(--border-light); border-radius: 6px; padding: 1.5rem; text-align: center;">
-                        <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem;">STARTER BATCH</span>
-                        <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">$5</div>
-                        <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Up to 250 images</p>
-                    </div>
-
-                    <div style="background: var(--bg-paper); border: 1px solid var(--border-light); border-radius: 6px; padding: 1.5rem; text-align: center;">
-                        <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem;">STANDARD BATCH</span>
-                        <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">$9</div>
-                        <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Up to 1,000 images</p>
-                    </div>
-
-                    <div style="background: var(--bg-paper); border: 1px solid var(--border-light); border-radius: 6px; padding: 1.5rem; text-align: center;">
-                        <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem;">STUDIO BATCH</span>
-                        <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">$19</div>
-                        <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Up to 5,000 images</p>
-                    </div>
-
-                    <div style="background: var(--bg-panel); border: 2px solid var(--accent-teal); border-radius: 6px; padding: 1.5rem; text-align: center;">
-                        <span style="font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--accent-teal); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem;">UNLIMITED BATCH</span>
-                        <div style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--accent-teal); margin-bottom: 0.25rem;">$39</div>
-                        <p style="font-size: 13px; color: var(--text-primary); font-weight: 600; margin: 0;">Unlimited library export</p>
-                    </div>
-                </div>
-
-                <div class="pricing-card" style="text-align: center;">
-                    <a href="/cxm_gensort/" target="_blank" rel="noopener" class="btn btn-primary" style="background: var(--text-primary); border-color: var(--text-primary); color: #FAF9F5; text-decoration: none; padding: 0.85rem 2.25rem; font-family: var(--font-sans); font-size: 14px; font-weight: 600; border-radius: 3px; display: inline-block;">Open GenSort App →</a>
-                    <p style="font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); margin-top: 1rem; padding: 0 1rem; font-family: var(--font-sans);">
-                        No subscription required. No account required to sort. 100% client-side privacy.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section IV: FAQ -->
-        <section class="creative-section ed-chapter" id="faq" style="background: var(--bg-paper); border-top: 1px solid var(--border-light); padding: 5.5rem 0;"><div class="ed-rail"><div class="ed-kicker">05 / Independent software</div><h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--text-primary); text-align: center; margin-bottom: 3rem; font-weight: 500;">Common questions</h2></div>
-            <div class="container" style="max-width: 800px;">
-                
-                
-
-                <div style="display: flex; flex-direction: column; gap: 2rem;">
-                    <div>
-                        <details class="ed-question"><summary>Does GenSort upload my files?</summary><p style="font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin: 0;">
-                            No. GenSort runs entirely in your browser using local file handles. Your images, documents, and data files are never sent to a server. Processing and classification take place completely on your machine.
-                        </p></details>
-                        
-                    </div>
-                    <div>
-                        <details class="ed-question"><summary>What export formats are supported?</summary><p style="font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin: 0;">
-                            You can export sorted indices, structure logs, custom tags, or organized references as CSV metadata manifests, which can be re-imported or referenced by other workflow scripts.
-                        </p></details>
-                        
-                    </div>
-                    <div>
-                        <details class="ed-question"><summary>How does the pay-on-export work?</summary><p style="font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--text-secondary); margin: 0;">
-                            You can run sorting sessions, apply tags, filter directories, and view libraries as much as you like without restriction. When you are ready to export the final structured manifest, the app will prompt you for an export license code.
-                        </p></details>
-                        
-                    </div>
-                </div>
-            </div>
-        </section>
-    <div class="ed-tail"><a class="ed-link" href="/work/gensort-studio/">Inside the design of GenSort <span aria-hidden="true">↗</span></a></div></main>
-
-    <!-- Footer -->
-    <!-- ── FOOTER ── -->
-        <footer class="fr-foot"><div class="fr-inner"><a href="/build/">Have a custom project in mind? ↗</a><nav aria-label="Studio links"><a href="/method/">Process &amp; pricing</a><a href="/about/">About Jayme</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>
-    
-    <script src="/assets/js/whatsapp.js" defer=""></script>
-
-
-
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edc78b;--coal:#100e13;--line:#ffffff29;--ink:#201b1c;--photos:url(/assets/collection.webp)}
+body{margin:0;background:var(--coal);color:#faf6ef;font:16px/1.55 'Plus Jakarta Sans',Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;background:none;border:0}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #db9031;outline-offset:4px}
+.wrap{width:88%;max-width:1440px;margin:auto}
+header,.bar,nav,.brand,.actions,.row,.tabs,footer{display:flex;align-items:center;gap:24px}
+.bar,footer,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:#100e13}
+.bar{height:78px}.brand{gap:12px;font-size:24px;letter-spacing:-1.3px;font-weight:600}
+.mark{display:grid;grid-template-columns:repeat(2,12px);gap:3px;transform:rotate(-8deg)}
+.mark i{height:12px;border:1.6px solid var(--gold);border-radius:2px}.mark i:last-child{background:var(--gold);transform:translate(2px,1px) rotate(15deg)}
+nav,footer,.actions{font-size:14px}nav a:hover,footer a:hover,.link:hover{color:var(--gold)}
+.launch{font-weight:600;border-radius:6px;background:var(--gold);color:#171313;padding:15px 24px;display:inline-flex;align-items:center;gap:26px;transition:background .2s}
+.launch:hover{background:#ffdeaa;color:#110e14}.bar .launch{padding:10px 18px;font-size:14px}
+.scene{position:relative;isolation:isolate;overflow:hidden;background:#0e0c11}
+.scene img{position:absolute;width:69%;height:100%;top:0;right:0;object-fit:cover;object-position:50% 48%;z-index:-2}
+.scene:after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#0e0c11 31%,rgba(14,12,17,.87) 38%,transparent 62%),linear-gradient(0deg,#0e0c11,transparent 17%);z-index:-1}
+.intro{padding:clamp(76px,8vw,155px) 0 clamp(90px,9vw,170px)}
+.micro{display:block;font:600 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:400 clamp(55px,6.55vw,115px)/.99 Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+h1{margin:24px 0}h1 em{color:var(--gold);font-weight:400}
+.intro p{max-width:408px;width:40%;font-size:clamp(16px,1.28vw,21px);color:#d3cbd1;line-height:1.65}
+.actions{margin:30px 0 19px;flex-wrap:wrap}.link{border-bottom:1px solid #9a8874;padding:4px 0}
+.note{font-size:13px;color:#b5aeb6}.credit{position:absolute;right:6%;bottom:5%;font-size:11px;letter-spacing:1px;color:#d6c7b4}
+.paper{background:#f4eee5;color:var(--ink)}.paper .micro{color:#78552d}
+.spread{display:grid;grid-template-columns: .85fr 1.15fr;gap:8%;align-items:center;padding:88px 0}
+h2{font-size:clamp(40px,4.4vw,80px);line-height:1.06;margin:18px 0 22px}
+.spread p{max-width:400px;line-height:1.65;color:#605856}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{background:var(--photos) no-repeat;background-size:300% 300%;position:relative;display:block;padding:0;border-radius:3px;overflow:hidden}
+.tile:before{content:'';display:block;padding-top:100%}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f5c568}
+.tile:after{content:'';position:absolute;right:10px;top:10px;width:20px;height:20px;background:#100e1366;border:1px solid #fff9;border-radius:50%;line-height:20px;font-weight:bold;font-size:13px}
+.tile[aria-pressed=true]:after{content:'✓';background:#f5c568;border-color:#f5c568;color:#140e10}
+.tile span{position:absolute;bottom:7px;left:7px;background:#141014dd;color:#fff;padding:2px 7px;font-size:12px;max-width:90%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tile span:empty{display:none}.tile:hover{outline:2px solid #be8425}
+form{margin:25px 0 0}.tagrow{display:flex;gap:7px;margin:9px 0 10px}
+input{background:transparent;min-width:0;border:1px solid #978a78;border-radius:5px;padding:12px;width:54%;color:#292329}
+.tagrow button{border-radius:5px;background:#211e24;color:#fff;padding:9px 18px;white-space:nowrap}
+.tagrow button:disabled{opacity:.5}#result{font-size:14px;min-height:45px}#reset{padding:3px 0;font-size:13px;border-bottom:1px solid}
+.show{padding:80px 0}.tabs{gap:0;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{padding:10px 18px;color:#c5bdc9;border-bottom:1px solid var(--line);font-size:14px}
+.tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#screen{width:100%;display:block;height:auto;border:1px solid var(--line);border-radius:8px}
+#pricing{padding:75px 0 55px}.plans{margin:36px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.plan{border-top:1px solid #c9bca9;padding-top:20px}.plan strong{display:block;font-weight:400;font-size:36px;letter-spacing:-1.6px}
+#pricing .launch{background:var(--ink);color:white}#faq{padding:0 0 66px}details{border-top:1px solid #c9bca9;padding:18px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:14px;max-width:680px}
+footer{padding:34px 0;flex-wrap:wrap}footer nav{flex-wrap:wrap}
+@media(max-width:860px){.intro p{width:49%}.spread{gap:4%}.bar nav{gap:16px}.credit{display:none}.plans{grid-template-columns:1fr 1fr}.actions{gap:15px}}
+@media(max-width:700px){.bar nav{display:none}.bar{height:66px}.bar .launch{font-size:13px;gap:12px;padding:10px 13px}.brand{font-size:21px}.scene img{position:relative;width:100%;height:auto;display:block;z-index:-2}.scene:after{background:linear-gradient(0deg,#0e0c11 54%,transparent 75%)}.intro{padding:0 0 45px;margin-top:-12vw}.intro p{width:100%}h1{font-size:clamp(46px,11vw,65px);margin:14px 0}.spread{display:block;padding:48px 0}.grid{margin-top:27px}.show,#pricing{padding:45px 0}.tabs button{padding:9px 10px;font-size:13px}.row{align-items:start;flex-direction:column;gap:8px}.actions{margin:24px 0 13px}.actions .launch{padding:12px 15px;gap:14px}.tile:after{top:5px;right:5px;width:17px;height:17px;line-height:17px}.micro{font-size:10px}footer nav{gap:15px}}
+@supports not (inset:0){nav a+a,.actions>*+*,.launch span,.tabs button+button{margin-left:18px}.brand .mark{margin-right:12px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a href="/gensort/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GenSort</a>
+<nav><a href="#try">Try tagging</a><a href="#inside">Inside GenSort</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<a class="launch" href="/cxm_gensort/">Open GenSort <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div></header>
+<main>
+<section class="scene"><img src="/assets/flight.webp" alt="Three similar barn owl photographs laid out for comparison, with the wings-up pose selected">
+<div class="wrap intro"><span class="micro">Bulk image tagging &nbsp; / &nbsp; Context &amp; Muse</span>
+<h1>Find the one.<br><em>Tag the rest.</em></h1>
+<p>You remember the owl with its wings up. The filename is another story. Compare similar shots and tag a whole selection at once, right in your browser.</p>
+<div class="actions"><a class="launch" href="/cxm_gensort/">Open GenSort <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 11L11 1M2 1H11V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="link" href="#try">Try a sample ↓</a></div>
+<div class="note">Free to sort and tag. Pay only when you export.</div></div>
+<span class="credit">01 &nbsp; / &nbsp; 03 &nbsp;&nbsp; BARN OWL &nbsp; · &nbsp; IN FLIGHT</span></section>
+<section class="paper" id="try"><div class="wrap spread"><div><div class="micro">01 &nbsp; / &nbsp; Interactive sample</div>
+<h2>Three owls.<br>One tag.</h2><p>We’ve selected three photos for you. Apply “barn owl” to all three, then select just the two flying owls and add “flight.”</p>
+<form id="tags"><label for="word" id="count">3 photos selected</label><div class="tagrow"><input id="word" maxlength="32" value="barn owl" required autocomplete="off" aria-label="Tag name"><button id="apply">Apply tag</button></div>
+<p id="result" role="status">Try it here. The sample stays on this page.</p></form><button id="reset">Reset sample</button></div>
+<div id="photos" class="grid" aria-label="Sample photographs"></div></div></section>
+<section class="wrap show" id="inside"><span class="micro">02 &nbsp; / &nbsp; Inside GenSort</span><div class="row"><h2>From folder to shortlist.</h2><div class="tabs" id="views"><button aria-pressed="true" data-view="library">Library</button><button aria-pressed="false" data-view="compare">Compare</button><button aria-pressed="false" data-view="inspector">Details</button><button aria-pressed="false" data-view="search-filter">Filter</button></div></div>
+<a id="zoom" target="_blank" rel="noopener" href="/assets/images/gensort-library.webp"><img id="screen" loading="lazy" width="3200" height="2000" src="/assets/images/gensort-library.webp" alt="GenSort library view"></a>
+<div class="actions"><a class="link" href="/cxm_gensort/">Open your own library ↗</a><span class="note">Coming next &nbsp;·&nbsp; Batch preparation for stock submissions.</span></div></section>
+<div class="paper">
+<section id="pricing" class="wrap"><span class="micro">03 &nbsp; / &nbsp; Pricing</span><h2>Pay when you export.</h2><p>Browse, compare and tag for free. Choose a one-time export based on how many images you need.</p>
+<div class="plans"><div class="plan"><div class="micro">Starter</div><strong>$5</strong>Up to 250 images</div><div class="plan"><div class="micro">Standard</div><strong>$9</strong>Up to 1,000 images</div><div class="plan"><div class="micro">Studio</div><strong>$19</strong>Up to 5,000 images</div><div class="plan"><div class="micro">Unlimited</div><strong>$39</strong>Unlimited images</div></div><a class="launch" href="/cxm_gensort/">Open GenSort ↗</a></section>
+<section id="faq" class="wrap"><h2>Common questions</h2><details><summary>Where do my photos go?</summary><p>GenSort works in your browser. Your original images stay on your device.</p></details>
+<details><summary>What can I export?</summary><p>Export a CSV with your tags and file references. Your original files stay in place.</p></details>
+<details><summary>Is there a subscription?</summary><p>No. When you’re ready to export, choose a batch size and enter your export license code in the app.</p></details></section></div>
+</main>
+<footer class="wrap"><a href="/">Context &amp; Muse</a><nav><a href="/work/gensort-studio/">Case study</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),names=['Barn owl, wings up','Desert dunes','Ocean waves','Red hat','Barn owl portrait','Concrete facade','Mountain peaks','Orange poppy','Barn owl, wings spread'],boxes=[],tags=names.map(()=>new Set()),chosen=new Set();
+function display(){
+ boxes.forEach((b,i)=>{b.setAttribute('aria-pressed',String(chosen.has(i)));let label=Array.from(tags[i]).join(' · ');b.firstChild.textContent=label;b.title=names[i]+(label?' — '+label:'');b.setAttribute('aria-label',b.title)});
+ $('#count').textContent=chosen.size+' photo'+(chosen.size===1?'':'s')+' selected';$('#apply').disabled=!chosen.size||!$('#word').value.trim()
+}
+names.forEach((name,i)=>{let b=document.createElement('button');b.className='tile';b.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*50+'%';b.appendChild(document.createElement('span'));b.onclick=()=>{if(chosen.has(i))chosen.delete(i);else chosen.add(i);display()};$('#photos').appendChild(b);boxes.push(b)});
+function reset(){chosen.clear();[0,4,8].forEach(i=>chosen.add(i));tags.forEach(t=>t.clear());$('#word').value='barn owl';$('#result').textContent='Try it here. The sample stays on this page.';display()}
+$('#reset').onclick=reset;$('#word').oninput=display;reset();
+$('#tags').onsubmit=e=>{e.preventDefault();let word=$('#word').value.trim();if(!chosen.size||!word)return;chosen.forEach(i=>tags[i].add(word));$('#result').textContent='Applied “'+word+'” to '+chosen.size+' photo'+(chosen.size===1?'':'s')+'.';chosen.clear();$('#word').value=word==='barn owl'?'flight':'';display()};
+let buttons=Array.from(document.querySelectorAll('#views button'));buttons.forEach(b=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',String(b===t)));$('#screen').src=$('#zoom').href='/assets/images/gensort-'+b.dataset.view+'.webp';$('#screen').alt='GenSort '+b.textContent+' view'});
+})();
+</script>
+<script src="/assets/js/whatsapp.js" defer></script>
 </body></html>

@@ -43,6 +43,13 @@ for (const entry of fs.readdirSync(distDir, { withFileTypes: true })) {
   }
 }
 
+// Keep the GenSort theme when refreshing the embedded build.
+const entryPath = path.join(targetDir, 'index.html');
+const page = fs.readFileSync(entryPath, 'utf8');
+if (!page.includes('href="./theme.css"')) {
+  fs.writeFileSync(entryPath, page.replace('</head>', '<link rel="stylesheet" href="./theme.css"></head>'));
+}
+
 // Copy dist/assets/* into cxm_gensort/assets/
 const distAssetsDir = path.join(distDir, 'assets');
 const copiedAssets = [];
