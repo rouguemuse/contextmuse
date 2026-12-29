@@ -116,7 +116,58 @@ header{background:#250b1d}
 #zoom{display:block;max-width:940px;margin:auto}#screen{border-radius:0}
 #caption{font-size:18px;color:#ffe4c8}
 @media(max-width:700px){.scene img{width:100%}.scene:after{background:linear-gradient(180deg,transparent 46vw,#320d23 75vw)}.intro{margin-top:-10vw;padding:0 0 44px}.intro h1{font-size:15vw}.brand{font-size:25px}.tile span{font-size:11px}.show .row{align-items:flex-start}}
-</style></head>
+@font-face{font-family:Archivo;src:url(/assets/gensort/archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/assets/gensort/plex.ttf) format("truetype");font-weight:500;font-display:swap}
+:root{--gs-font:Archivo,system-ui,sans-serif;--gs-mono:"IBM Plex Mono",monospace;--gs-ease:cubic-bezier(.4,0,.2,1);--gs-edge:#ffd785;--gs-glass:linear-gradient(125deg,#ffffff14,transparent 42%,#ffbc7409),#200c19e8;--gs-shadow:0 13px 22px -9px #080005b8,0 3px 6px #10010852;--gs-glint:radial-gradient(ellipse 75% 68% at var(--lx,50%) var(--ly,0%),#fff7d62b,transparent 80%)}
+body,button,input,textarea,select,.sidebar-item,.filter-tab,.panel-title,.grid-size-btn,.asset-card,.intel-card-title,.right-panel .panel-title,.plan strong,h1,h2,h3,.intro h1,.sidebar-title,.grid-scroll-wrapper:before,.brand{font-family:var(--gs-font)!important}
+.brand,.sidebar-title,.intro h1,h2,.grid-scroll-wrapper:before{font-weight:810;letter-spacing:-.052em;line-height:1.01}
+.brand,.sidebar-title{font-variation-settings:"wdth" 109;letter-spacing:-.063em}
+.sidebar-title span:after{font-variation-settings:"wdth" 100;letter-spacing:-.02em}
+.intro h1{font-variation-settings:"wdth" 101;letter-spacing:-.06em}
+.intro h1 em{font-weight:670;letter-spacing:-.05em}
+.micro,.section-label,.sidebar-section-title,.sidebar-count,.asset-card .asset-card__footer,.status-stat,.metadata-value,.filter-tab-count,.grid-size-btn{font-family:var(--gs-mono)!important;font-weight:500;letter-spacing:.01em}
+.micro,.section-label,.sidebar-section-title{letter-spacing:.125em}
+.asset-card,.tile,.launch,#zoom,.plan{position:relative;transition:transform .2s var(--gs-ease),box-shadow .2s var(--gs-ease),background-color .2s var(--gs-ease)}
+.asset-card,.tile{box-shadow:0 2px 4px #10000640,0 5px 10px -6px #0b0007b3}
+.asset-card:before,.tile:before,#zoom:before,.launch:before{pointer-events:none;content:"";position:absolute;top:0;bottom:0;right:0;left:0;z-index:6;box-shadow:inset 0 1px #fff7e43d,inset 1px 0 #ffefce20,inset -1px -1px #00000044;border-radius:inherit}
+.tile:before{position:relative;display:block;width:100%;padding-top:100%;box-sizing:border-box}
+.asset-card[data-lit],.tile[data-lit],#zoom[data-lit],.plan[data-lit]{z-index:8;transform:perspective(950px) translateY(-4px) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:var(--gs-shadow),0 0 0 1px #ffde9ba8}
+.asset-card[data-lit]:before,.tile[data-lit]:before,#zoom[data-lit]:before,.launch[data-lit]:before{background:var(--gs-glint);box-shadow:inset 0 1px 1px #fffaddba,inset 1px 0 #fff3df55}
+.asset-card[data-lit] .asset-card__footer{opacity:1}
+.asset-card .asset-card__footer,.batch-toolbar,.main-content .top-bar,.right-panel .top-bar,header .bar .launch:before{backdrop-filter:blur(17px) saturate(135%);-webkit-backdrop-filter:blur(17px) saturate(135%)}
+header .bar .launch:before{backdrop-filter:none;-webkit-backdrop-filter:none}
+.asset-card .asset-card__footer{background:#1a0618ad;border-top:1px solid #ffe8af38;color:#fff6e6}
+.asset-card.selected,.asset-card.multi-selected,.tile[aria-pressed=true]{transform:translateY(-2px);box-shadow:0 2px 0 #a46426,0 3px 0 #673510,0 10px 20px -6px #10000adb,0 0 16px #ffbb5c1a}
+.tile[aria-pressed=true]{outline:2px solid var(--gs-edge);outline-offset:-2px}
+.asset-card.selected:after,.asset-card.multi-selected:after{box-shadow:inset 0 0 0 2px var(--gs-edge),inset 0 0 0 3px #6b361966,inset 0 1px 6px 1px #ffce7655}
+.asset-card .card-checkbox{transition:opacity .16s,background .16s,transform .16s}
+.asset-card .card-checkbox.checked,.asset-card .card-checkbox.checked:hover{background:#1e08194a;border:none;backdrop-filter:blur(6px)}
+.asset-card .card-checkbox.checked:before,.tile[aria-pressed=true]:after{animation:gs-check .24s ease-out}
+@keyframes gs-check{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.batch-toolbar,.right-panel .top-bar,.main-content>div>.top-bar{background:var(--gs-glass);box-shadow:inset 0 1px #fff3db24,0 7px 18px #0c000629;border-color:#ffdea12b}
+.batch-toolbar{box-shadow:inset 0 1px #fff3db4a,0 13px 34px #0d0009a6;border:1px solid #efcb8447}
+.right-panel{background:radial-gradient(ellipse at top,#431832,transparent 50%),#1e0a18}
+.sidebar-item,.batch-btn,.right-panel .action-button,.grid-size-btn,.filter-tab,.tabs button,.tag-badge{transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+.launch{overflow:hidden;box-shadow:inset 0 1px #fff7e1a3,0 2px 0 #9a5427,0 7px 15px #11030c2e}
+@media(hover:hover){
+ .sidebar-item:hover:not(.active),.main-content .filter-tab:hover:not(.filter-tab-active),.grid-size-btn:not(.active):hover,.batch-btn:not(.batch-btn-primary):hover,.tabs button:hover{background:#fff1da12!important;color:#ffda92!important;box-shadow:inset 0 0 0 1px #ffde9c35}
+ .sidebar-item:hover:not(.active){transform:translateX(2px)}
+ .launch:hover,.action-button:hover,.batch-btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0b000947,inset 0 0 0 1px #ffe4b6a1}
+ .tag-badge:hover{transform:translateY(-1px)}
+}
+button:focus-visible,.launch:focus-visible,.main-content .search-input:focus-visible,.tile:focus-visible{outline:2px solid #ffcd69;outline-offset:3px}
+.tile:focus-visible{outline-color:#702847}
+button:active,.launch:active,.asset-card:active,.tile:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){
+ .asset-card,.tile,.launch,#zoom,.plan,.sidebar-item,.action-button,.tag-badge,.batch-btn{transform:none!important;transition:none!important}
+ .asset-card .card-checkbox.checked:before,.tile[aria-pressed=true]:after{animation:none}
+}
+/* Let hover own the transform once the entry animation has finished. */
+.grid-layout .asset-card{animation-fill-mode:backwards}
+.launch[data-lit]{transform:translateY(-2px);box-shadow:var(--gs-shadow)}
+.asset-card[data-lit] .card-checkbox{opacity:1}
+.asset-card.selected[data-lit],.asset-card.multi-selected[data-lit],.tile[aria-pressed=true][data-lit]{box-shadow:0 2px 0 #b97935,0 4px 0 #68421f,var(--gs-shadow);transform:perspective(950px) translateY(-5px) rotateX(var(--rx)) rotateY(var(--ry))}
+</style><script defer src="/assets/gensort/depth.js"></script></head>
 <body>
 <header><div class="wrap bar"><a href="/gensort/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GenSort</a>
 <nav><a href="#try">Try tagging</a><a href="#inside">Inside GenSort</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
