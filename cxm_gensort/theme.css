@@ -277,3 +277,26 @@ button:active,.launch:active,.asset-card:active,.tile:active{transform:translate
 .launch[data-lit]{transform:translateY(-2px);box-shadow:var(--gs-shadow)}
 .asset-card[data-lit] .card-checkbox{opacity:1}
 .asset-card.selected[data-lit],.asset-card.multi-selected[data-lit],.tile[aria-pressed=true][data-lit]{box-shadow:0 2px 0 #b97935,0 4px 0 #68421f,var(--gs-shadow);transform:perspective(950px) translateY(-5px) rotateX(var(--rx)) rotateY(var(--ry))}
+
+/* Batch dialogs are rendered inside the animated toolbar. A transformed
+   ancestor otherwise confines their fixed overlay to the toolbar bounds. */
+.batch-toolbar-overlay:has(> .tag-modal-overlay) {
+  transform:none!important;
+  animation:none!important;
+  left:0;
+  right:0;
+  margin-inline:auto;
+  z-index:2200;
+}
+.batch-toolbar-overlay > .tag-modal-overlay {
+  padding:14px;
+  background:#0d040cbf;
+  backdrop-filter:blur(8px);
+}
+.batch-toolbar-overlay > .tag-modal-overlay .tag-modal {
+  max-height:calc(100dvh - 36px);
+  max-width:min(480px,calc(100vw - 28px));
+  background:#24101f;
+  border-color:#ffce6c55;
+  border-radius:14px;
+}
