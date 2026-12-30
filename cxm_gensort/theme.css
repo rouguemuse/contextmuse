@@ -338,3 +338,4 @@ button:is(.batch-btn,.action-button,.btn-secondary,.grid-size-btn,.filter-tab,.s
 .review-photos .asset-card .asset-card__footer{white-space:normal;transform:none!important;color:white!important;background:#281321!important}
 .app-container select.sort-select{color:#ffe4b0!important;-webkit-text-fill-color:#ffe4b0!important;font-size:14px!important;background-color:#27121f!important}
 .app-container .main-content .top-bar select.sort-select{padding:0 26px 0 12px!important;line-height:normal!important;text-indent:0!important;font:600 14px Archivo,sans-serif!important;color:#fff0ce!important}
+.main-content:has(.sort-select option[value^="size-"]:checked) .asset-card .asset-card__footer{opacity:1;font-size:13px}
