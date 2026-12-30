@@ -4,7 +4,8 @@ import path from 'node:path'
 // point so an upstream change cannot silently ship half the review workflow.
 const base=process.argv[2]||'cxm_gensort'
 const html=path.join(base,'index.html')
-const page=fs.readFileSync(html,'utf8')
+const page=fs.readFileSync(html,'utf8').replace("script-src 'self' 'unsafe-inline';","script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';")
+fs.writeFileSync(html,page)
 const asset=page.match(/src="\.\/assets\/(index-[\w-]+\.js)"/)[1]
 const file=path.join(base,'assets',asset)
 let s=fs.readFileSync(file,'utf8')
@@ -92,7 +93,7 @@ function GenSortViews(){
   if(storeViews([...saved,{label,axis,filters,fmt,mode,dims}])){nameView('');note('View saved on this browser.')}
  }
  function recall(v){clear();group(v.axis);pin(v.filters);format(v.fmt);modeSet(v.mode);resize(v.dims);toggle(false)}
- const analysis=_.useMemo(()=>{
+ const previous=_.useMemo(()=>{
   const stop=new Set('unknown sample thumbnail chatgpt output draft asset render the and with from that into this for over under through near image images file untitled design copy photo final screenshot screen shot img png jpeg jpg download artwork concept new generated black white dark light blue red green gold golden portrait illustration view beautiful scene close style background woman man girl boy logo banner mockup set poster version landscape'.split(' '))
   const tokens=new Map(),index=new Map(),pairs=new Map(),matches=new Map(),used=new Set(),anchors=new Map()
   const add=(map,k,f)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(f)}
@@ -105,7 +106,7 @@ function GenSortViews(){
    }
    if(f.phash?.length===64)for(let i=0;i<8;i++)add(anchors,i+'-'+f.phash.slice(i*8,i*8+8),f)
   }
-  const mark=(group,label,why)=>{for(const f of group){matches.set(f,{label,why});used.add(f)}}
+  const mark=(group,label,why)=>{const m={label,why};for(const f of group){matches.set(f,m);used.add(f)}}
   // Strongest shared phrases first. A group is a proposal, never a file operation.
   for(const [key,items] of [...pairs].sort((a,b)=>b[1].length-a[1].length)){
    const rest=items.filter(f=>!used.has(f))
@@ -136,6 +137,84 @@ function GenSortViews(){
   }
   return matches
  },[files])
+ const [evidence,setEvidence]=state(new Map()),[progress,update]=state(null),[method,choose]=state('Existing'),abort=_.useRef()
+ _.useEffect(()=>()=>abort.current?.abort(),[])
+ async function readImages(){
+  if(progress!==null)return
+  const pending=files.filter(f=>!evidence.get(f.id)?.embedding)
+  if(!pending.length){switchMode('Pixels');return}
+  abort.current=new AbortController()
+  update(0);note('')
+  try{
+   const engine=await import('../vision/scan.js')
+   const rows=await engine.scan(pending,At,update,abort.current.signal)
+   setEvidence(new Map([...evidence,...rows]))
+   switchMode('Pixels')
+   if(abort.current.signal.aborted)note('Stopped · partial scan')
+  }catch(e){console.warn(String(e));note('Scan unavailable. Check model files and try again.')}
+  finally{update(null)}
+ }
+ function switchMode(v){choose(v);group('Suggestions');clear();pin(Object.fromEntries(Object.entries(filters).filter(([k])=>k!=='Suggestions')))}
+ const scanned=files.filter(f=>evidence.get(f.id)?.embedding).length
+ const analysis=_.useMemo(()=>{
+  if(method==='Existing')return previous
+  const skip=new Set('the and that with for this from your more into these their all are was has how our one two new about who have first them will they what www com you where when here read home click page other the not just only like then have which now most can more'.split(' '))
+  const docs=files.map(f=>({f,d:evidence.get(f.id),tokens:(evidence.get(f.id)?.words||[]).filter(w=>!skip.has(w))})).filter(a=>a.d?.embedding)
+  const freq=new Map(),matches=new Map()
+  for(const a of docs)for(const w of a.tokens)freq.set(w,(freq.get(w)||0)+1)
+  const links=[]
+  for(let i=0;i<docs.length;i++){
+   const a=docs[i]
+   for(let j=i+1;j<docs.length;j++){
+    const b=docs[j],u=a.d.embedding,v=b.d.embedding
+    let sim=0
+    for(let k=0;k<u.length;k++)sim+=u[k]*v[k]
+    const common=a.tokens.filter(w=>b.tokens.includes(w)&&w.length>=4&&freq.get(w)<=Math.max(5,docs.length*.6))
+    const key=common.filter(w=>w.length>=5&&a.tokens.indexOf(w)<12&&b.tokens.indexOf(w)<12)
+    const phrase=common.length>=3||common.length>=2&&(key.length>0||sim>.62)
+    const visual=sim>=.81||sim>=.70&&key.length>0
+    const same=method==='Combined'&&previous.has(a.f)&&previous.get(a.f)===previous.get(b.f)
+    if(phrase||visual||same&&sim>=.56)links.push({a,b,sim,common,score:sim+Math.min(4,common.length)*.097+(same?.065:0)})
+   }
+  }
+  const groups=[],byFile=new Map()
+  for(const edge of links.sort((a,b)=>b.score-a.score)){
+   const {a,b}=edge,A=byFile.get(a),B=byFile.get(b)
+   if(A&&B)continue
+   const g=A||B||{members:new Set(),edges:[]}
+   if(!A&&!B)groups.push(g)
+   g.members.add(a);g.members.add(b);g.edges.push(edge)
+   byFile.set(a,g);byFile.set(b,g)
+  }
+  let num=0
+  for(const g of groups){
+   const items=[...g.members],counts=new Map()
+   for(const edge of g.edges)for(const w of edge.common)counts.set(w,(counts.get(w)||0)+1)
+   const words=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)).slice(0,3)
+   const known=new Set(items.flatMap(a=>a.f.tags||[]).filter(v=>/^project:\s*\S/i.test(v)))
+   const project=known.size===1?[...known][0].split(':').slice(1).join(':').trim():null
+   const hints=items.map(a=>previous.get(a.f)?.label).filter(Boolean)
+   const hint=method==='Combined'&&hints.find(v=>hints.filter(x=>x===v).length>=2&&!v.startsWith('Visual set'))
+   const subject=items.map(a=>a.d).filter(x=>x.p>.25).find(x=>items.filter(b=>b.d.subject===x.subject).length>=2)?.subject
+   const label=project||hint||words.slice(0,2).join(' ')||subject||('Visual family '+(++num))
+   const why=known.size>1?'Conflicting project tags · check manually':project?'Based on a tagged example':words.length?'Shared text · '+words.join(' / '):'Similar visual features · review project'
+   const m={label,why}
+   for(const a of items)matches.set(a.f,m)
+  }
+  if(method==='Combined'){
+   const rest=new Map()
+   for(const [f,g] of previous)if(!matches.has(f)){if(!rest.has(g))rest.set(g,[]);rest.get(g).push(f)}
+   for(const [g,l] of rest)if(l.length>1)for(const f of l)matches.set(f,g)
+  }
+  return matches
+ },[previous,evidence,method,files])
+ function clue(f){
+  const a=evidence.get(f.id)
+  if(!a?.embedding)return 'Not scanned'
+  if(a.words.length)return 'Text · '+a.words.slice(0,5).join(' ')
+  if(a.p>.32)return 'Possible subject · '+a.subject
+  return 'Visual features only'
+ }
  const color=f=>{
    for(let hex of f.dominantColors||[]){
     const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16)),m=Math.max(r,g,b),d=m-Math.min(r,g,b)
@@ -180,11 +259,12 @@ function GenSortViews(){
  h('nav',null,h('b',null,'Format'),...Object.keys(presets).map(k=>btn(k,change(()=>{format(k);modeSet('All files');group(k==='All sizes'?'Project':'Size check');pin(Object.fromEntries(Object.entries(filters).filter(([a])=>a!=='Size check')))}),k===fmt))),
  target&&h('nav',null,fmt==='Custom size'?dims.map((d,i)=>h('input',{key:i,type:'number',min:1,'aria-label':i?'Height':'Width',value:d||'',onChange:e=>{clear();resize(dims.map((v,j)=>i===j?Number(e.target.value):v))}})):h('b',null,target.join(' × ')),...['All files','Same ratio','Ready','Resize','Crop','Too small'].map(v=>btn(v,change(()=>modeSet(v)),mode===v)),h('span',null,'Ready = exact size')),
  h('nav',null,h('b',null,'Group by'),...Object.keys(axes).filter(k=>target||k!=='Size check').map(k=>btn(k,change(()=>group(k)),axis===k))),
+ axis==='Suggestions'&&h('nav',{className:'gs-ai'},h('b',null,'Evidence'),btn('Original rules',change(()=>switchMode('Existing')),method==='Existing'),progress!==null?btn('Stop scan',()=>abort.current?.abort()):btn(scanned===files.length?'Pixels only':scanned?'Resume scan':'Read images',readImages,method==='Pixels'),scanned>0&&btn('Combined',change(()=>switchMode('Combined')),method==='Combined'),h('span',{role:'status'},progress!==null?'Reading images · '+(scanned+progress)+' / '+files.length:scanned?scanned+' scanned · '+(method==='Pixels'?'Filenames ignored':'Review suggestions'):'On this device · English text and visual features')),
  h('section',null,axis==='Suggestions'&&!filters.Suggestions&&results.some(f=>!analysis.has(f))&&btn('Show unmatched',change(()=>pin({...filters,Suggestions:'Unmatched'}))),...Object.entries(filters).map(([k,v])=>btn(k+' · '+v+' ×',change(()=>{let a={...filters};delete a[k];pin(a)}),true)),h('span',null,axis==='Size check'?['Ready','Resize','Crop','Too small'].map(v=>v+' '+results.filter(f=>readiness(f)===v).length).join('   ·   ')+'   /   Pixels only':axis==='Suggestions'?results.filter(f=>analysis.has(f)).length+' suggested  ·  '+results.filter(f=>!analysis.has(f)).length+' unmatched  ·  Review before tagging':axes[axis]),msg&&h('strong',{role:'status'},msg)),
  h('main',null,!results.length&&h('p',null,'No matches. Remove a filter or change the format.'),
  ...[...buckets].sort(([a,x],[b,y])=>Number(a==='Unmatched'||a==='Unsorted')-Number(b==='Unmatched'||b==='Unsorted')||y.length-x.length||a.localeCompare(b)).map(([name,list])=>h('article',{key:name},
  h('div',null,h('strong',null,name),h('span',null,list.length+' image'+(list.length===1?'':'s')),axis==='Suggestions'&&h('span',null,analysis.get(list[0])?.why||'No reliable link'),btn('Focus',change(()=>pin({...filters,[axis]:name}))),btn('Select group',()=>{select(list.map(f=>f.id));edit(axis==='Suggestions'&&name!=='Unmatched'?'project: '+name:['Business','Style','Project'].includes(axis)?axis.toLowerCase()+': ':'')})),
- h('aside',null,...list.map(f=>h('button',{key:f.id,title:f.name,'aria-pressed':sel.includes(f.id),onClick:()=>select(sel.includes(f.id)?sel.filter(x=>x!==f.id):[...sel,f.id])},h('img',{loading:'lazy',src:f.thumbnail,alt:f.name}),h('small',null,f.name),h('small',null,f.width+' × '+f.height+(target?' · '+readiness(f):'')+(sel.includes(f.id)?'  ✓':'')))))))),
+ h('aside',null,...list.map(f=>h('button',{key:f.id,title:f.name,'aria-pressed':sel.includes(f.id),onClick:()=>select(sel.includes(f.id)?sel.filter(x=>x!==f.id):[...sel,f.id])},h('img',{loading:'lazy',src:f.thumbnail,alt:f.name}),h('small',null,f.name),axis==='Suggestions'&&method!=='Existing'&&h('small',{className:'gs-clue',title:clue(f)},clue(f)),h('small',null,f.width+' × '+f.height+(target?' · '+readiness(f):'')+(sel.includes(f.id)?'  ✓':'')))))))),
  !!sel.length&&h('footer',null,h('strong',null,sel.length+' selected'+(hidden?' · '+hidden+' hidden':'')),h('input',{placeholder:'Enter tag',value:tag,onChange:e=>edit(e.target.value),onKeyDown:e=>{if(e.key==='Enter')apply()}}),btn('Apply tag',apply,true,{disabled:!tag.trim()||!!hidden}),hidden>0&&btn('Keep visible only',()=>select(results.filter(f=>sel.includes(f.id)).map(f=>f.id))),btn('Clear',()=>{select([]);edit('')}))))
 }
 replace('children:`Review`}),(0,L.jsxs)(`button`,{className:`sidebar-item ${u===`exact`','children:`Review`}),(0,L.jsx)(GenSortViews,{}),(0,L.jsxs)(`button`,{className:`sidebar-item ${u===`exact`')

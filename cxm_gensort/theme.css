@@ -383,3 +383,9 @@ button:is(.batch-btn,.action-button,.btn-secondary,.grid-size-btn,.filter-tab,.s
 .gs-views header,.gs-views footer,.gs-views nav,.gs-views section{flex-shrink:0}
 .gs-views nav{max-height:110px;overflow-y:auto;padding:3px 0}
 @media(max-width:800px){.gs-views main{min-height:350px}}
+.gs-views .gs-ai{background:#ffffff06;border:1px solid #efc48633;padding:8px 12px;border-radius:10px}
+.gs-views .gs-ai b{min-width:86px}
+.gs-views .gs-ai span{color:#ffe6b5}
+.gs-views .gs-clue{color:#ffda89}
+.gs-views button[aria-pressed=true] .gs-clue{color:#481928}
+.gs-views .gs-ai button{white-space:nowrap}
