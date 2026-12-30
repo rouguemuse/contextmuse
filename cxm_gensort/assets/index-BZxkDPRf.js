@@ -240,9 +240,8 @@ Thank you for using GenSort Studio to maintain a pristine creative library.
    const known=new Set(items.flatMap(a=>a.f.tags||[]).filter(v=>/^project:\s*\S/i.test(v)))
    const project=known.size===1?[...known][0].split(':').slice(1).join(':').trim():null
    const hints=items.map(a=>previous.get(a.f)?.label).filter(Boolean)
-   const hint=method==='Combined'&&hints.find(v=>hints.filter(x=>x===v).length>=2&&!v.startsWith('Visual set'))
-   const subject=items.map(a=>a.d).filter(x=>x.p>.25).find(x=>items.filter(b=>b.d.subject===x.subject).length>=2)?.subject
-   const label=project||hint||words.slice(0,2).join(' ')||subject||('Visual family '+(++num))
+   const hint=method==='Combined'&&hints.find(v=>v.length>=5&&hints.filter(x=>x===v).length>=2&&!v.startsWith('Visual set'))
+   const label=project||hint||words.slice(0,2).join(' ')||('Visual family '+(++num))
    const why=known.size>1?'Conflicting project tags · check manually':project?'Based on a tagged example':words.length?'Shared text · '+words.join(' / '):'Similar visual features · review project'
    const m={label,why}
    for(const a of items)matches.set(a.f,m)
@@ -252,13 +251,36 @@ Thank you for using GenSort Studio to maintain a pristine creative library.
    for(const [f,g] of previous)if(!matches.has(f)){if(!rest.has(g))rest.set(g,[]);rest.get(g).push(f)}
    for(const [g,l] of rest)if(l.length>1)for(const f of l)matches.set(f,g)
   }
+  // Repeated prominent text can reconnect a brand across visually distinct layouts.
+  const headlines=new Map()
+  for(const x of docs)for(const w of x.tokens.slice(0,4)){
+   if(w.length<5||freq.get(w)>Math.max(5,docs.length*.55))continue
+   if(!headlines.has(w))headlines.set(w,[])
+   headlines.get(w).push(x)
+  }
+  const anchored=new Set()
+  for(const [w,l] of [...headlines].sort((a,b)=>b[1].length-a[1].length)){
+   if(l.length<3)continue
+   const chunk=docs.filter(x=>!anchored.has(x)&&x.tokens.slice(0,9).includes(w))
+   if(chunk.length<3)continue
+   const bag=new Set(chunk)
+   if(method==='Combined'){
+    const seeds=new Set(chunk.map(x=>previous.get(x.f)).filter(x=>x&&x.why==='Two shared filename words'))
+    for(const a of docs)if(!anchored.has(a)&&seeds.has(previous.get(a.f)))bag.add(a)
+   }
+   const m={label:w,why:'Repeated prominent text · '+w}
+   for(const x of bag){anchored.add(x);matches.set(x.f,m)}
+  }
+  const sizes=new Map()
+  for(const {label} of matches.values())sizes.set(label,(sizes.get(label)||0)+1)
+  for(const [f,m] of matches)if(sizes.get(m.label)<2)matches.delete(f)
   return matches
  },[previous,evidence,method,files])
  function clue(f){
   const a=evidence.get(f.id)
   if(!a?.embedding)return 'Not scanned'
   if(a.words.length)return 'Text · '+a.words.slice(0,5).join(' ')
-  if(a.p>.32)return 'Possible subject · '+a.subject
+
   return 'Visual features only'
  }
  const color=f=>{
