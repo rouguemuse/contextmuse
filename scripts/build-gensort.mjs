@@ -66,3 +66,5 @@ console.log(
     .filter((f) => f.endsWith('.js') || f.endsWith('.css'))
     .join(', ')})`
 );
+
+execSync('node scripts/gensort-review.mjs', { cwd: root, stdio: 'inherit' });
