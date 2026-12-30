@@ -8,7 +8,11 @@ const page=fs.readFileSync(html,'utf8')
 const asset=page.match(/src="\.\/assets\/(index-[\w-]+\.js)"/)[1]
 const file=path.join(base,'assets',asset)
 let s=fs.readFileSync(file,'utf8')
-if(s.includes('function GenSortOriginal('))process.exit(0)
+if(s.includes('function GenSortOriginal(')){
+ const a=s.indexOf('function GenSortViews('),b=s.indexOf('async function dr(',a)
+ if(a<0||b<0)throw Error('Unexpected Smart views build')
+ fs.writeFileSync(file,s.slice(0,a)+GenSortViews.toString()+'\n'+s.slice(b));process.exit(0)
+}
 function replace(a,b){
  if(!s.includes(a))throw Error('Review integration needs updating at '+a.slice(0,70))
  s=a.startsWith('className:`asset-card__media')?s.replace(a,()=>b):s.replaceAll(a,()=>b)
@@ -57,7 +61,81 @@ function GenSortViews(){
  const presets={'All sizes':null,'LinkedIn · square':[1200,1200],'LinkedIn · landscape':[1200,628],'LinkedIn · portrait':[1080,1350],'TikTok · vertical':[1080,1920],'Custom size':dims}
  const btn=(label,fn,on=false,extra={})=>h('button',{key:label,onClick:fn,'aria-pressed':on,...extra},label)
  const target=presets[fmt]
- const fits=f=>!target||target.every(v=>v>0)&&(exact?f.width===target[0]&&f.height===target[1]:Math.abs(f.width/f.height/(target[0]/target[1])-1)<.003)
+ const currentCount=ft(()=>F.images.count(),[],null)
+ _.useEffect(()=>{
+   if(!ref.current?.open||currentCount===null||currentCount===files.length)return
+   let active=true
+   const timer=setTimeout(()=>F.images.toArray().then(rows=>{if(active){set(rows);pick(prev=>prev.filter(id=>rows.some(f=>f.id===id)))}}).catch(()=>note('Reopen Smart views to refresh the library.')),250)
+   return ()=>{active=false;clearTimeout(timer)}
+ },[currentCount,files.length])
+ const [mode,modeSet]=state('All files'),[saved,save]=state(()=>{try{return JSON.parse(localStorage.getItem('gensort.views.v1')||'[]')}catch{return []}}),[title,nameView]=state(''),[tray,toggle]=state(false)
+ const readiness=f=>{
+  if(!target)return 'Choose a format'
+  if(!(f.width&&f.height&&target.every(n=>n>0)))return 'Unknown'
+  if(f.width<target[0]||f.height<target[1])return 'Too small'
+  if(f.width===target[0]&&f.height===target[1])return 'Ready'
+  return Math.abs(f.width/f.height/(target[0]/target[1])-1)<.003?'Resize':'Crop'
+ }
+ function fits(f){
+   if(!target)return true
+   if(mode==='Same ratio')return target.every(n=>n>0)&&Math.abs(f.width/f.height/(target[0]/target[1])-1)<.003
+   return mode==='All files'||readiness(f)===mode
+ }
+ function storeViews(list){
+  try{localStorage.setItem('gensort.views.v1',JSON.stringify(list));save(list);return true}
+  catch{note('Storage unavailable. View was not saved.');return false}
+ }
+ function saveCurrent(){
+  const label=title.trim()
+  if(!label)return
+  if(saved.some(v=>v.label===label)){note('Choose a different name.');return}
+  if(storeViews([...saved,{label,axis,filters,fmt,mode,dims}])){nameView('');note('View saved on this browser.')}
+ }
+ function recall(v){clear();group(v.axis);pin(v.filters);format(v.fmt);modeSet(v.mode);resize(v.dims);toggle(false)}
+ const analysis=_.useMemo(()=>{
+  const stop=new Set('unknown sample thumbnail chatgpt output draft asset render the and with from that into this for over under through near image images file untitled design copy photo final screenshot screen shot img png jpeg jpg download artwork concept new generated black white dark light blue red green gold golden portrait illustration view beautiful scene close style background woman man girl boy logo banner mockup set poster version landscape'.split(' '))
+  const tokens=new Map(),index=new Map(),pairs=new Map(),matches=new Map(),used=new Set(),anchors=new Map()
+  const add=(map,k,f)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(f)}
+  for(const f of files){
+   const a=[...new Set((f.name.replace(/\.[^.]+$/,'').toLowerCase().match(/[\p{L}]{3,}/gu)||[]).filter(w=>!stop.has(w)))]
+   tokens.set(f,a)
+   for(let i=0;i<a.length;i++){
+    add(index,a[i],f)
+    for(let j=i+1;j<Math.min(a.length,i+5);j++)add(pairs,[a[i],a[j]].sort().join('|'),f)
+   }
+   if(f.phash?.length===64)for(let i=0;i<8;i++)add(anchors,i+'-'+f.phash.slice(i*8,i*8+8),f)
+  }
+  const mark=(group,label,why)=>{for(const f of group){matches.set(f,{label,why});used.add(f)}}
+  // Strongest shared phrases first. A group is a proposal, never a file operation.
+  for(const [key,items] of [...pairs].sort((a,b)=>b[1].length-a[1].length)){
+   const rest=items.filter(f=>!used.has(f))
+   if(rest.length<2)continue
+   const words=tokens.get(rest[0]).filter(t=>key.split('|').includes(t))
+   mark(rest,words.join(' '),'Two shared filename words')
+  }
+  for(const [word,items] of [...index].sort((a,b)=>b[1].length-a[1].length)){
+   const rest=items.filter(f=>!used.has(f))
+   if(rest.length>=2&&(word.length>=5||rest.length>=3)&&rest.length<=Math.max(6,files.length*.4))
+     mark(rest,word,'One shared word · check context')
+  }
+  let num=0
+  for(const f of files){
+   if(used.has(f)||f.phash?.length!==64)continue
+   const candidates=new Set()
+   for(let i=0;i<8;i++){
+    const seq=anchors.get(i+'-'+f.phash.slice(i*8,i*8+8))
+    if(seq.length<=120)for(const g of seq)candidates.add(g)
+   }
+   const similar=[...candidates].filter(g=>{
+    if(used.has(g)||Math.abs((g.width/g.height)/(f.width/f.height)-1)>.12)return false
+    let delta=0
+    for(let i=0;i<64;i++)if(f.phash[i]!==g.phash[i]&&++delta>7)return false
+    return delta<=3||(f.dominantColors||[]).some(c=>(g.dominantColors||[]).some(v=>st(c,v,48)))
+   })
+   if(similar.length>1)mark(similar,'Visual set '+(++num),'Similar image structure · check project')
+  }
+  return matches
+ },[files])
  const color=f=>{
    for(let hex of f.dominantColors||[]){
     const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16)),m=Math.max(r,g,b),d=m-Math.min(r,g,b)
@@ -66,48 +144,48 @@ function GenSortViews(){
     return a<15||a>=340?'Red':a<46?'Amber':a<70?'Yellow':a<160?'Green':a<198?'Teal':a<255?'Blue':a<300?'Violet':'Pink'
    }return 'Neutral'
  }
- const prefix=f=>f.name.replace(/\.[^.]+$/,'').split(/[-_ .:]+/)[0].toLowerCase()
- const counts=new Map()
- for(const f of files)counts.set(prefix(f),(counts.get(prefix(f))||0)+1)
  function key(f,k){
-  const explicit=f.tags?.find(t=>t.toLowerCase().startsWith(k.toLowerCase()+':'))?.split(':').slice(1).join(':').trim()
+  const explicit=['Business','Style','Project'].includes(k)&&f.tags?.find(t=>t.toLowerCase().startsWith(k.toLowerCase()+':'))?.split(':').slice(1).join(':').trim()
   if(explicit)return explicit
   switch(k){
    case 'Project':return f.folder?.split('/').pop()||'No folder'
    case 'Color':return color(f)
    case 'Origin':return f.aiSource|| (f.mediaType==='screenshot'?'Screenshot':'Unknown source')
    case 'Date':return f.createdAt?new Date(f.createdAt).toLocaleDateString('en-US',{year:'numeric',month:'short'}):'Unknown date'
-   case 'Suggestions':{const v=prefix(f);return v.length>=3&&!/^(the|img|image|untitled|copy|dsc|screenshot|screen|export|download|photo|file|[0-9]+)/.test(v)&&counts.get(v)>1?v:'Unmatched'}
+   case 'Suggestions':return analysis.get(f)?.label||'Unmatched'
+   case 'Size check':return readiness(f)
    default:return 'Unassigned'
   }
  }
- const axes={Project:'Folder or project tag',Color:'First strong hue in the extracted palette',Suggestions:'Repeated filename prefixes · review before tagging',Origin:'Detected generator or screenshot classification',Date:'File modified month',Business:'Use a business: tag to assign a client',Style:'Use a style: tag to describe the artwork'}
+ const axes={'Size check':'Pixel dimensions only · crop may also require resizing',Project:'Folder or project tag',Color:'First strong hue in the extracted palette',Suggestions:'Suggested groups · verify before tagging',Origin:'Detected generator or screenshot classification',Date:'File modified month',Business:'Use a business: tag to assign a client',Style:'Use a style: tag to describe the artwork'}
  const results=files.filter(f=>fits(f)&&Object.entries(filters).every(([k,v])=>key(f,k)===v))
  const buckets=new Map()
  for(const f of results){let name=key(f,axis);if(!buckets.has(name))buckets.set(name,[]);buckets.get(name).push(f)}
- const clear=()=>{pick([]);note('');edit('');ref.current?.querySelector('main')?.scrollTo(0,0)}
+ const clear=()=>{note('');ref.current?.querySelector('main')?.scrollTo(0,0)}
+ const hidden=sel.length-results.filter(f=>sel.includes(f.id)).length
  const change=fn=>()=>{clear();fn()}
  function select(ids){note('');pick(ids)}
  async function apply(){
   const t=tag.trim().toLowerCase()
-  if(!t||!sel.length)return
+  if(!t||!sel.length||hidden)return
   try{
    const n=await F.images.where('id').anyOf(sel).modify(f=>{f.tags||=[];if(!f.tags.includes(t))f.tags.push(t)})
    set(await F.images.toArray());pick([]);edit('');note('Tagged '+n+' images  ·  '+t)
   }catch{note('Could not save tags. Check browser storage.')}
  }
- return h(_.Fragment,null,h('button',{className:'sidebar-item gs-open',onClick:async()=>{set(await F.images.toArray());clear();ref.current.showModal()}},'✦  Smart views'),
+ return h(_.Fragment,null,h('button',{className:'sidebar-item gs-open',onClick:async()=>{const fresh=await F.images.toArray();set(fresh);pick(sel.filter(id=>fresh.some(f=>f.id===id)));clear();ref.current.showModal()}},'✦  Smart views'),
  h('dialog',{className:'gs-views',ref,'aria-label':'Smart views'},
- h('header',null,h('strong',null,'Smart views'),h('span',null,results.length+' of '+files.length+' images'),btn('Reset',change(()=>{format('All sizes');strict(false);pin({});group('Project')})),btn('Close',()=>ref.current.close())),
- h('nav',null,h('b',null,'Format'),...Object.keys(presets).map(k=>btn(k,change(()=>format(k)),k===fmt))),
- target&&h('nav',null,fmt==='Custom size'?dims.map((d,i)=>h('input',{key:i,type:'number',min:1,'aria-label':i?'Height':'Width',value:d||'',onChange:e=>{clear();resize(dims.map((v,j)=>i===j?Number(e.target.value):v))}})):h('b',null,target.join(' × ')),btn('Same ratio',change(()=>strict(false)),!exact),btn('Exact pixels',change(()=>strict(true)),exact),h('span',null,'Size check only')),
- h('nav',null,h('b',null,'Group by'),...Object.keys(axes).map(k=>btn(k,change(()=>group(k)),axis===k))),
- h('section',null,...Object.entries(filters).map(([k,v])=>btn(k+' · '+v+' ×',change(()=>{let a={...filters};delete a[k];pin(a)}),true)),h('span',null,axes[axis]),msg&&h('strong',{role:'status'},msg)),
+ h('header',null,h('strong',null,'Smart views'),h('span',null,results.length+' of '+files.length+' images'),btn('Reset',change(()=>{format('All sizes');strict(false);pin({});group('Project');modeSet('All files')})),btn('Saved views',()=>toggle(!tray),tray),btn('Close',()=>ref.current.close())),
+ tray&&h('nav',null,h('input',{placeholder:'Name this view',maxLength:48,value:title,onChange:e=>nameView(e.target.value),onKeyDown:e=>{if(e.key==='Enter')saveCurrent()}}),btn('Save view',saveCurrent,true,{disabled:!title.trim()}),...saved.map(v=>h('div',{key:v.label},btn(v.label,()=>recall(v)),btn('×',()=>storeViews(saved.filter(x=>x!==v)),false,{'aria-label':'Remove '+v.label})))),
+ h('nav',null,h('b',null,'Format'),...Object.keys(presets).map(k=>btn(k,change(()=>{format(k);modeSet('All files');group(k==='All sizes'?'Project':'Size check');pin(Object.fromEntries(Object.entries(filters).filter(([a])=>a!=='Size check')))}),k===fmt))),
+ target&&h('nav',null,fmt==='Custom size'?dims.map((d,i)=>h('input',{key:i,type:'number',min:1,'aria-label':i?'Height':'Width',value:d||'',onChange:e=>{clear();resize(dims.map((v,j)=>i===j?Number(e.target.value):v))}})):h('b',null,target.join(' × ')),...['All files','Same ratio','Ready','Resize','Crop','Too small'].map(v=>btn(v,change(()=>modeSet(v)),mode===v)),h('span',null,'Ready = exact size')),
+ h('nav',null,h('b',null,'Group by'),...Object.keys(axes).filter(k=>target||k!=='Size check').map(k=>btn(k,change(()=>group(k)),axis===k))),
+ h('section',null,axis==='Suggestions'&&!filters.Suggestions&&results.some(f=>!analysis.has(f))&&btn('Show unmatched',change(()=>pin({...filters,Suggestions:'Unmatched'}))),...Object.entries(filters).map(([k,v])=>btn(k+' · '+v+' ×',change(()=>{let a={...filters};delete a[k];pin(a)}),true)),h('span',null,axis==='Size check'?['Ready','Resize','Crop','Too small'].map(v=>v+' '+results.filter(f=>readiness(f)===v).length).join('   ·   ')+'   /   Pixels only':axis==='Suggestions'?results.filter(f=>analysis.has(f)).length+' suggested  ·  '+results.filter(f=>!analysis.has(f)).length+' unmatched  ·  Review before tagging':axes[axis]),msg&&h('strong',{role:'status'},msg)),
  h('main',null,!results.length&&h('p',null,'No matches. Remove a filter or change the format.'),
  ...[...buckets].sort(([a,x],[b,y])=>Number(a==='Unmatched'||a==='Unsorted')-Number(b==='Unmatched'||b==='Unsorted')||y.length-x.length||a.localeCompare(b)).map(([name,list])=>h('article',{key:name},
- h('div',null,h('strong',null,name),h('span',null,list.length+' image'+(list.length===1?'':'s')),btn('Focus',change(()=>pin({...filters,[axis]:name}))),btn('Select group',()=>{select(list.map(f=>f.id));edit(axis==='Suggestions'&&name!=='Unmatched'?'project: '+name:['Business','Style','Project'].includes(axis)?axis.toLowerCase()+': ':'')})),
- h('aside',null,...list.map(f=>h('button',{key:f.id,title:f.name,'aria-pressed':sel.includes(f.id),onClick:()=>select(sel.includes(f.id)?sel.filter(x=>x!==f.id):[...sel,f.id])},h('img',{loading:'lazy',src:f.thumbnail,alt:f.name}),h('small',null,f.name),h('small',null,f.width+' × '+f.height+(target&&!exact?(f.width===target[0]&&f.height===target[1]?' · Exact':f.width<target[0]||f.height<target[1]?' · Below target':' · Resize'):'')+(sel.includes(f.id)?'  ✓':'')))))))),
- !!sel.length&&h('footer',null,h('strong',null,sel.length+' selected'),h('input',{placeholder:'Enter tag',value:tag,onChange:e=>edit(e.target.value),onKeyDown:e=>{if(e.key==='Enter')apply()}}),btn('Apply tag',apply,true,{disabled:!tag.trim()}),btn('Clear',()=>select([])))))
+ h('div',null,h('strong',null,name),h('span',null,list.length+' image'+(list.length===1?'':'s')),axis==='Suggestions'&&h('span',null,analysis.get(list[0])?.why||'No reliable link'),btn('Focus',change(()=>pin({...filters,[axis]:name}))),btn('Select group',()=>{select(list.map(f=>f.id));edit(axis==='Suggestions'&&name!=='Unmatched'?'project: '+name:['Business','Style','Project'].includes(axis)?axis.toLowerCase()+': ':'')})),
+ h('aside',null,...list.map(f=>h('button',{key:f.id,title:f.name,'aria-pressed':sel.includes(f.id),onClick:()=>select(sel.includes(f.id)?sel.filter(x=>x!==f.id):[...sel,f.id])},h('img',{loading:'lazy',src:f.thumbnail,alt:f.name}),h('small',null,f.name),h('small',null,f.width+' × '+f.height+(target?' · '+readiness(f):'')+(sel.includes(f.id)?'  ✓':'')))))))),
+ !!sel.length&&h('footer',null,h('strong',null,sel.length+' selected'+(hidden?' · '+hidden+' hidden':'')),h('input',{placeholder:'Enter tag',value:tag,onChange:e=>edit(e.target.value),onKeyDown:e=>{if(e.key==='Enter')apply()}}),btn('Apply tag',apply,true,{disabled:!tag.trim()||!!hidden}),hidden>0&&btn('Keep visible only',()=>select(results.filter(f=>sel.includes(f.id)).map(f=>f.id))),btn('Clear',()=>{select([]);edit('')}))))
 }
 replace('children:`Review`}),(0,L.jsxs)(`button`,{className:`sidebar-item ${u===`exact`','children:`Review`}),(0,L.jsx)(GenSortViews,{}),(0,L.jsxs)(`button`,{className:`sidebar-item ${u===`exact`')
 replace("async function dr(e,t,n=null){",GenSortViews.toString()+"\nasync function dr(e,t,n=null){")

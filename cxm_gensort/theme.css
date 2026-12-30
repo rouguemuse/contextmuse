@@ -374,3 +374,12 @@ button:is(.batch-btn,.action-button,.btn-secondary,.grid-size-btn,.filter-tab,.s
 .gs-views aside{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .gs-views article:only-child aside img{height:clamp(200px,47vh,600px)}
 .gs-views article:only-child:has(aside button:nth-child(5)) aside img{height:24vh}
+.gs-views nav button,.gs-views article>div button{padding:7px 11px}
+.gs-views nav input{width:220px}
+.gs-views button:disabled{opacity:.44;cursor:default}
+.gs-views article>div span{font-size:14px}
+.gs-views section strong{margin-left:auto}
+.gs-views main{overflow-y:auto;min-height:0}
+.gs-views header,.gs-views footer,.gs-views nav,.gs-views section{flex-shrink:0}
+.gs-views nav{max-height:110px;overflow-y:auto;padding:3px 0}
+@media(max-width:800px){.gs-views main{min-height:350px}}
