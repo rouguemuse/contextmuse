@@ -47,6 +47,7 @@ for (const entry of fs.readdirSync(distDir, { withFileTypes: true })) {
 const entryPath = path.join(targetDir, 'index.html');
 const page = fs.readFileSync(entryPath, 'utf8');
 const includes = [
+  '<script defer src="./preservation.js"></script>',
   '<link rel="stylesheet" href="./theme.css">',
   '<script defer src="/assets/gensort/depth.js"></script>',
 ].filter(tag => !page.includes(tag)).join('');
