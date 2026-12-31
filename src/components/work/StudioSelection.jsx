@@ -23,7 +23,7 @@ export default function StudioSelection({ home = false }) {
         <a className="proof-all-link" href={home ? '/work/' : '#content-index'}>{home ? 'Explore all work' : 'Browse the index'} <ArrowUpRight size={16} /></a>
       </div>
 
-      <div className="proof-picker proof-picker-v2" role="group" aria-label="Choose a project">
+      <div className={home ? 'proof-picker proof-picker-v2' : 'proof-picker'} role="group" aria-label="Choose a project">
         {projects.map(([label], i) => (
           <button key={label} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>
             <small>0{i + 1}</small><span>{label}</span><ArrowUpRight size={14} />
@@ -31,13 +31,13 @@ export default function StudioSelection({ home = false }) {
         ))}
       </div>
 
-      <div className="proof-spread proof-spread-v2" aria-live="polite">
-        <a className="proof-image-link proof-image-link-v2" href={href} aria-label={'Read the ' + name + ' case study'}>
+      <div className={home ? 'proof-spread proof-spread-v2' : 'proof-spread'} aria-live="polite">
+        <a className={home ? 'proof-image-link proof-image-link-v2' : 'proof-image-link'} href={href} aria-label={'Read the ' + name + ' case study'}>
           <img key={image} src={image} alt={name + ' project interface'} loading="lazy" />
           <span className="proof-image-index">C&amp;M / 0{index + 1}</span>
           <span className="proof-image-open">OPEN PROJECT <ArrowUpRight size={15} /></span>
         </a>
-        <div className="proof-copy-v2">
+        <div className={home ? 'proof-copy-v2' : ''}>
           <p className="studio-kicker">{type}</p>
           <p className="proof-project-name">{name}</p>
           <h3>{title}</h3>
