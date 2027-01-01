@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import RoomShell from '@/components/room/RoomShell';
 import RoomHeading from '@/components/room/RoomHeading';
 import BuildEntryMethods from '@/components/builds/BuildEntryMethods';
@@ -37,7 +37,42 @@ function getInitialZoom() {
   return 0.75;
 }
 
+const inquiryTopics = [
+  [
+    "web",
+    "Websites and booking",
+    "What do customers have to call you to find out?",
+    "Send your current site and the question you answer most often. I’ll use that to scope a clearer path to a booking or quote."
+  ],
+  [
+    "systems",
+    "Software and automation",
+    "Which task keeps eating your week?",
+    "Walk me through one repeated task, the tools involved and the result you need. I’ll look for the steps worth automating."
+  ],
+  [
+    "research",
+    "Research and directories",
+    "What do people struggle to find?",
+    "Tell me who needs the information, where it lives and what decision it should help them make. A public example is enough."
+  ],
+  [
+    "interactive",
+    "Interactive experiences",
+    "What should someone get to do in your story?",
+    "Describe one moment you want someone to experience and what their choices should change. I can scope a prototype from there."
+  ],
+  [
+    "identity",
+    "Brand collections",
+    "Where does your brand need to show up?",
+    "Tell me what you already have and which items need to feel like a collection, from a tiny icon to a vehicle wrap."
+  ]
+];
+
 export default function Builds() {
+  const [query] = useSearchParams();
+  const topic = inquiryTopics.find(([key]) => key === query.get('service'));
   const room = roomById('build');
   const board = useBoard();
   const { addWhiteboardClip, updateInquiry, openBrief, openPageMarkup, brief } = useBrief();
@@ -667,7 +702,7 @@ export default function Builds() {
             num={room.num}
             verb={room.verb}
             badge="Websites · Tools · Interactive work"
-            title="Custom Build."
+            title={topic ? topic[1] : "Custom Build."}
             watermark={room.num}
             sub="Websites from $2,500. Custom software from $6,500. For anything else, send the idea and I’ll scope it with you."
           >
@@ -681,6 +716,12 @@ export default function Builds() {
         {/* ============================================================
             1. PRIMARY NORMAL INQUIRY + OPTIONAL "RATHER SHOW ME?" ENTRY
             ============================================================ */}
+        {topic && (
+          <section className="my-6 border-l-4 border-[#D9A62E] pl-5" aria-label="Project starting point">
+            <h2 className="text-xl font-bold">{topic[2]}</h2>
+            <p className="mt-2 max-w-prose">{topic[3]}</p>
+          </section>
+        )}
         <BuildEntryMethods
           isWhiteboardOpen={isWhiteboardOpen}
           onOpenWhiteboard={handleOpenWhiteboard}
